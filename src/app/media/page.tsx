@@ -1,51 +1,61 @@
 export const instant = false;
 
-import Link from 'next/link';
 import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
 import { addMediaItem } from '@/app/actions';
+import ClubShell from '@/components/ClubShell';
 
 export default async function MediaPage() {
-  await requireApprovedMember();
+  const { profile } = await requireApprovedMember();
   const supabase = await createClient();
-  const { data: items } = await supabase
-    .from('media_items')
-    .select('id, title, category, note, profiles(display_name)')
-    .order('created_at', { ascending: false });
+  const [{ data: items }, { count: memberCount }] = await Promise.all([
+    supabase
+      .from('media_items')
+      .select('id, title, category, note, profiles(display_name)')
+      .order('created_at', { ascending: false }),
+    supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('status', 'approved'),
+  ]);
 
   return (
-    <div className="min-h-screen py-6 px-4">
-      <div className="max-w-4xl mx-auto retro-window lace-edge">
-        <header className="border-b border-[#26201a] bg-[#d6cec0] px-4 py-3 flex items-center justify-between">
-          <h1 className="font-gothic text-3xl leading-none">music & recs</h1>
-          <Link href="/" className="retro-btn text-xs">home</Link>
-        </header>
-        <div className="p-4 space-y-4 text-xs">
-          <form action={addMediaItem} className="retro-window p-3 space-y-2">
-            <div className="font-bold">add recommendation</div>
-            <div className="flex gap-2">
-              <input name="title" required placeholder="song, album, book, or show" className="flex-1 border border-[#26201a] bg-[#fbf8f1] px-2 py-1.5" />
-              <select name="category" className="border border-[#26201a] bg-[#fbf8f1] px-2 py-1.5">
-                <option value="music">music</option>
-                <option value="book">book</option>
-                <option value="film/tv">film/tv</option>
-                <option value="game">game</option>
-              </select>
-            </div>
-            <input name="note" placeholder="why it's good..." className="w-full border border-[#26201a] bg-[#fbf8f1] px-2 py-1.5" />
-            <button type="submit" className="retro-btn font-bold px-3 py-1">add to shelf</button>
-          </form>
-          <div className="space-y-2">
-            {!items?.length ? <p className="text-[#5e5548]">Nothing on the shelf yet.</p> : items.map((m) => (
-              <div key={m.id} className="border border-[#26201a] bg-[#fbf8f1] p-3">
-                <span className="uppercase text-[10px] font-bold text-[#9a4a46] mr-2">[{m.category}]</span>
-                <strong>{m.title}</strong>
-                {m.note && <p className="mt-1">{m.note}</p>}
-              </div>
-            ))}
+    <ClubShell profile={profile} title="music & recs" activePath="/media" memberCount={memberCount}>
+      <section className="retro-window">
+        <div className="retro-titlebar">add recommendation</div>
+        <form action={addMediaItem} className="p-4 space-y-2.5 text-xs">
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input name="title" required placeholder="song, album, book, or show" className="flex-1 border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
+            <select name="category" className="border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2">
+              <option value="music">music</option>
+              <option value="book">book</option>
+              <option value="film/tv">film/tv</option>
+              <option value="game">game</option>
+            </select>
           </div>
+          <input name="note" placeholder="why it's good..." className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
+          <button type="submit" className="retro-btn font-bold px-4 py-1.5">add to shelf</button>
+        </form>
+      </section>
+
+      <section className="retro-window">
+        <div className="retro-titlebar">the shelf</div>
+        <div className="p-4 space-y-2.5 text-xs">
+          {!items?.length ? (
+            <p className="text-[#5e5548]">Nothing on the shelf yet.</p>
+          ) : (
+            items.map((m) => (
+              <div key={m.id} className="border border-[#26201a] rounded bg-[#fbf8f1] p-3.5 space-y-1">
+                <div>
+                  <span className="uppercase text-[10px] font-bold text-[#9a4a46] mr-2">[{m.category}]</span>
+                  <strong className="text-sm">{m.title}</strong>
+                </div>
+                {m.note && <p className="leading-relaxed">{m.note}</p>}
+                <p className="text-[11px] text-[#5e5548]">
+                  added by {(m.profiles as { display_name?: string } | null)?.display_name || 'member'}
+                </p>
+              </div>
+            ))
+          )}
         </div>
-      </div>
-    </div>
+      </section>
+    </ClubShell>
   );
 }

@@ -1,43 +1,48 @@
 export const instant = false;
 
-import Link from 'next/link';
 import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
 import { signGuestbook } from '@/app/actions';
+import ClubShell from '@/components/ClubShell';
 
 export default async function GuestbookPage() {
-  await requireApprovedMember();
+  const { profile } = await requireApprovedMember();
   const supabase = await createClient();
-  const { data: entries } = await supabase
-    .from('guestbook_entries')
-    .select('id, message, created_at, profiles(display_name, username)')
-    .order('created_at', { ascending: false });
+  const [{ data: entries }, { count: memberCount }] = await Promise.all([
+    supabase
+      .from('guestbook_entries')
+      .select('id, message, created_at, profiles(display_name, username)')
+      .order('created_at', { ascending: false }),
+    supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('status', 'approved'),
+  ]);
 
   return (
-    <div className="min-h-screen py-6 px-4">
-      <div className="max-w-4xl mx-auto retro-window lace-edge">
-        <header className="border-b border-[#26201a] bg-[#d6cec0] px-4 py-3 flex items-center justify-between">
-          <h1 className="font-gothic text-3xl leading-none">guestbook</h1>
-          <Link href="/" className="retro-btn text-xs">home</Link>
-        </header>
-        <div className="p-4 space-y-4 text-xs">
-          <form action={signGuestbook} className="retro-window p-3 space-y-2">
-            <div className="font-bold">sign the guestbook</div>
-            <textarea name="message" rows={2} required maxLength={500} placeholder="leave a note..." className="w-full border border-[#26201a] bg-[#fbf8f1] px-2 py-1.5" />
-            <button type="submit" className="retro-btn font-bold px-3 py-1">sign</button>
-          </form>
-          <div className="space-y-2">
-            {!entries?.length ? <p className="text-[#5e5548]">No signatures yet.</p> : entries.map((e) => (
-              <div key={e.id} className="border border-[#26201a] bg-[#fbf8f1] p-3">
-                <div className="font-bold mb-1">
+    <ClubShell profile={profile} title="guestbook" activePath="/guestbook" memberCount={memberCount}>
+      <section className="retro-window">
+        <div className="retro-titlebar">sign the guestbook</div>
+        <form action={signGuestbook} className="p-4 space-y-2.5 text-xs">
+          <textarea name="message" rows={2} required maxLength={500} placeholder="leave a note..." className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
+          <button type="submit" className="retro-btn font-bold px-4 py-1.5">sign</button>
+        </form>
+      </section>
+
+      <section className="retro-window">
+        <div className="retro-titlebar">signatures</div>
+        <div className="p-4 space-y-2.5 text-xs">
+          {!entries?.length ? (
+            <p className="text-[#5e5548]">No signatures yet.</p>
+          ) : (
+            entries.map((e) => (
+              <div key={e.id} className="border border-[#26201a] rounded bg-[#fbf8f1] p-3.5 space-y-1">
+                <div className="font-bold">
                   {(e.profiles as { display_name?: string } | null)?.display_name || 'member'}
                 </div>
-                <p>{e.message}</p>
+                <p className="leading-relaxed">{e.message}</p>
               </div>
-            ))}
-          </div>
+            ))
+          )}
         </div>
-      </div>
-    </div>
+      </section>
+    </ClubShell>
   );
 }
