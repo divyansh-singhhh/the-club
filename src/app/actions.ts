@@ -93,9 +93,17 @@ export async function redeemInviteAndSignUp(formData: FormData) {
 export async function generateInviteAction() {
   const { user } = await requireAdmin();
   const admin = createAdminClient();
+  const code = "CLUB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
 
-  await admin.from('invites').insert({ created_by: user.id });
-  revalidatePath('/admin');
+  const { error } = await admin.from("invites").insert({
+    code,
+    created_by: user.id,
+  });
+
+  if (error) {
+    redirect("/admin?error=" + encodeURIComponent(error.message));
+  }
+  revalidatePath("/admin");
 }
 
 export async function setMemberStatus(formData: FormData) {
