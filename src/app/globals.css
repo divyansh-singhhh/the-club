@@ -43,3 +43,46 @@ textarea::placeholder {
   color: #e05a5a !important;
   caret-color: #e05a5a !important;
 }
+
+/* --- Friendly UI Polish --- */
+.retro-window {
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(38, 32, 26, 0.14), 0 8px 20px rgba(38, 32, 26, 0.06);
+  overflow: hidden;
+}
+
+.retro-titlebar {
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.75rem;
+}
+
+.retro-btn {
+  border-radius: 4px;
+  transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.retro-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 rgba(38, 32, 26, 0.25);
+}
+
+.retro-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+input,
+textarea,
+select {
+  border-radius: 4px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #7a1212 !important;
+  box-shadow: 0 0 0 2px rgba(122, 18, 18, 0.15);
+}
