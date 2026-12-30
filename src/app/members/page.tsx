@@ -3,32 +3,47 @@ export const instant = false;
 import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
 import ClubShell from '@/components/ClubShell';
+import MembersClient from '@/components/MembersClient';
+import type { ClubMember } from '@/lib/chat/types';
 
 export default async function MembersPage() {
   const { profile } = await requireApprovedMember();
   const supabase = await createClient();
-  const { data: members } = await supabase
-    .from('profiles')
-    .select('id, username, display_name, role, bio')
-    .eq('status', 'approved')
-    .order('created_at', { ascending: true });
+
+  const [membersRes, presenceRes] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('id, username, display_name, role, bio, avatar_url, avatar_path, created_at')
+      .eq('status', 'approved')
+      .order('created_at', { ascending: true }),
+    supabase.from('user_presence').select('user_id, last_seen_at'),
+  ]);
+
+  const presenceMap = new Map<string, string>();
+  for (const p of presenceRes.data ?? []) {
+    presenceMap.set(p.user_id, p.last_seen_at);
+  }
+
+  const members: ClubMember[] = (membersRes.data ?? []).map((m) => ({
+    id: m.id,
+    username: m.username,
+    display_name: m.display_name,
+    role: m.role as 'admin' | 'member',
+    bio: m.bio,
+    avatar_url: m.avatar_url,
+    avatar_path: (m as { avatar_path?: string | null }).avatar_path ?? null,
+    created_at: m.created_at,
+    last_seen_at: presenceMap.get(m.id) ?? null,
+  }));
 
   return (
-    <ClubShell profile={profile} title="members" activePath="/members" memberCount={members?.length ?? 0}>
-      <section className="retro-window">
-        <div className="retro-titlebar">approved roster</div>
-        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          {(members ?? []).map((m) => (
-            <div key={m.id} className="border border-[#26201a] rounded bg-[#fbf8f1] p-3.5 space-y-1.5">
-              <div className="font-bold text-sm">
-                {m.display_name} <span className="font-normal text-xs text-[#5e5548]">@{m.username}</span>
-                {m.role === 'admin' && <span className="ml-2 text-[10px] text-[#9a4a46]">[ADMIN]</span>}
-              </div>
-              <p className="text-[#5e5548] leading-relaxed">{m.bio || 'No bio written yet.'}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+    <ClubShell
+      profile={profile}
+      title="members"
+      activePath="/members"
+      memberCount={members.length}
+    >
+      <MembersClient members={members} currentUserId={profile.id} />
     </ClubShell>
   );
 }

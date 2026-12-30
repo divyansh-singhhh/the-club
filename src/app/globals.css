@@ -1,36 +1,131 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper-canvas: #e8e1d3;
+  --paper-window: #f4efe4;
+  --paper-card: #fbf8f1;
+  --chrome-bg: #d6cec0;
+  --chrome-hover: #e6dfd1;
+  --ink-border: #26201a;
+  --ink-text: #5c0d0d;
+  --ink-input: #7a1212;
+  --ink-muted: #6c4c47;
+  --terminal-bg: #1e1b18;
+  --terminal-text: #f2c9c9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--paper-canvas);
+  --color-foreground: var(--ink-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper-canvas);
+  background-image: radial-gradient(rgba(38, 32, 26, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--ink-text);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
 }
 
-/* Deep red typing text across all inputs & textareas */
+/* Signature retro zine display font */
+.font-gothic {
+  font-family: var(--font-gothic-display), Georgia, "Times New Roman", serif;
+  letter-spacing: 0.015em;
+  color: var(--ink-text);
+}
+
+/* Subtle muted label ink (keeps dark-red warmth with strong readability) */
+.club-muted {
+  color: var(--ink-muted);
+}
+
+/* Unread notification pill */
+.club-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background-color: #7a1212;
+  color: #fbf8f1;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --- Retro Desktop Window Aesthetic (preserved & refined) --- */
+.retro-window {
+  border: 1px solid var(--ink-border);
+  background-color: var(--paper-window);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(38, 32, 26, 0.14), 0 8px 20px rgba(38, 32, 26, 0.06);
+  overflow: hidden;
+}
+
+/* Subtle scalloped stationery border accent on main outer window */
+.lace-edge {
+  border: 1.5px solid var(--ink-border);
+  box-shadow:
+    0 0 0 3px var(--paper-card),
+    0 0 0 4px rgba(38, 32, 26, 0.25),
+    0 12px 30px rgba(38, 32, 26, 0.12);
+}
+
+/* Notebook graph paper texture for the update log */
+.graph-paper {
+  background-color: var(--paper-card);
+  background-image:
+    linear-gradient(to right, rgba(122, 18, 18, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122, 18, 18, 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.retro-titlebar {
+  background-color: var(--chrome-bg);
+  border-bottom: 1px solid var(--ink-border);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 0.75rem;
+  color: var(--ink-text);
+}
+
+.retro-btn {
+  border: 1px solid var(--ink-border);
+  background-color: var(--paper-card);
+  color: var(--ink-text);
+  border-radius: 4px;
+  transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.retro-btn:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 rgba(38, 32, 26, 0.22);
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Form controls */
 input,
 textarea,
 select {
-  color: #7a1212 !important;
-  caret-color: #7a1212 !important;
+  color: var(--ink-input);
+  caret-color: var(--ink-input);
+  border-radius: 4px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 input::placeholder,
@@ -38,86 +133,102 @@ textarea::placeholder {
   color: #8f6b6b;
 }
 
-.dark-widget input,
-.dark-widget textarea {
-  color: #e05a5a !important;
-  caret-color: #e05a5a !important;
-}
-
-/* --- Friendly UI Polish --- */
-.retro-window {
-  border-radius: 6px;
-  box-shadow: 0 3px 0 rgba(38, 32, 26, 0.14), 0 8px 20px rgba(38, 32, 26, 0.06);
-  overflow: hidden;
-}
-
-.retro-titlebar {
-  letter-spacing: 0.04em;
-  padding: 0.45rem 0.75rem;
-}
-
-.retro-btn {
-  border-radius: 4px;
-  transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.12s ease;
-  cursor: pointer;
-}
-
-.retro-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 0 rgba(38, 32, 26, 0.25);
-}
-
-.retro-btn:active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
-
-input,
-textarea,
-select {
-  border-radius: 4px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
 input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-color: #7a1212 !important;
+  border-color: var(--ink-input);
   box-shadow: 0 0 0 2px rgba(122, 18, 18, 0.15);
 }
 
-/* Global dark red readable text across the site */
-body,
-h1, h2, h3, h4, h5, h6,
-p, span, a, label, li, div,
-article, strong, em, small, code,
-.retro-window,
-.retro-btn,
-.retro-titlebar {
-  color: #5c0d0d !important;
-}
-
-/* Keep inputs/textareas slightly brighter deep red */
-input,
-textarea,
-select {
-  color: #7a1212 !important;
-  caret-color: #7a1212 !important;
-}
-
-/* Keep dark widgets (shoutbox & member counter) readable */
-.dark-widget,
-.dark-widget * {
-  color: #f2c9c9 !important;
+/* Dark terminal widgets (shoutbox & member counter) */
+.dark-widget {
+  background-color: var(--terminal-bg);
+  border: 1px solid var(--ink-border);
+  color: var(--terminal-text);
 }
 
 .dark-widget input,
 .dark-widget textarea {
-  color: #e05a5a !important;
-  caret-color: #e05a5a !important;
+  color: #f4b6b6;
+  caret-color: #f4b6b6;
 }
 
-.dark-widget .retro-btn {
-  color: #5c0d0d !important;
+.dark-widget input::placeholder,
+.dark-widget textarea::placeholder {
+  color: #9e8b85;
+}
+
+/* --- Subtle purposeful animations --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.16s ease-out both;
+}
+
+.animate-msg-in {
+  animation: msgIn 0.18s ease-out both;
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #7a1212;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
