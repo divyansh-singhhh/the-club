@@ -1,0 +1,215 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { requireAdmin, requireApprovedMember } from '@/lib/auth-guard';
+
+export async function signInWithEmail(formData: FormData) {
+  const email = String(formData.get('email') || '').trim();
+  const password = String(formData.get('password') || '');
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    redirect('/login?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/', 'layout');
+  redirect('/');
+}
+
+export async function signOutAction() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  revalidatePath('/', 'layout');
+  redirect('/login');
+}
+
+export async function redeemInviteAndSignUp(formData: FormData) {
+  const code = String(formData.get('code') || '').trim();
+  const email = String(formData.get('email') || '').trim().toLowerCase();
+  const password = String(formData.get('password') || '');
+  const username = String(formData.get('username') || '').trim().toLowerCase();
+  const displayName = String(formData.get('display_name') || username).trim();
+
+  if (!code || !email || !password || !username) {
+    redirect('/login?error=' + encodeURIComponent('All fields are required.'));
+  }
+
+  const admin = createAdminClient();
+  const { data: invite, error: inviteError } = await admin
+    .from('invites')
+    .select('*')
+    .eq('code', code)
+    .is('used_at', null)
+    .maybeSingle();
+
+  if (inviteError || !invite) {
+    redirect('/login?error=' + encodeURIComponent('Invalid or already used invite code.'));
+  }
+
+  if (invite.expires_at && new Date(invite.expires_at) < new Date()) {
+    redirect('/login?error=' + encodeURIComponent('This invite link has expired.'));
+  }
+
+  const { data: authData, error: signUpError } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+  });
+
+  if (signUpError || !authData.user) {
+    redirect('/login?error=' + encodeURIComponent(signUpError?.message || 'Sign up failed.'));
+  }
+
+  const { error: profileError } = await admin.from('profiles').insert({
+    id: authData.user.id,
+    email,
+    username,
+    display_name: displayName,
+    role: 'member',
+    status: 'pending',
+  });
+
+  if (profileError) {
+    redirect('/login?error=' + encodeURIComponent(profileError.message));
+  }
+
+  await admin
+    .from('invites')
+    .update({ used_by: authData.user.id, used_at: new Date().toISOString() })
+    .eq('id', invite.id);
+
+  const supabase = await createClient();
+  await supabase.auth.signInWithPassword({ email, password });
+
+  revalidatePath('/', 'layout');
+  redirect('/pending');
+}
+
+export async function generateInviteAction() {
+  const { user } = await requireAdmin();
+  const admin = createAdminClient();
+
+  await admin.from('invites').insert({ created_by: user.id });
+  revalidatePath('/admin');
+}
+
+export async function setMemberStatus(formData: FormData) {
+  await requireAdmin();
+  const memberId = String(formData.get('member_id') || '');
+  const status = String(formData.get('status') || '') as 'approved' | 'rejected' | 'banned' | 'pending';
+
+  if (!memberId || !['approved', 'rejected', 'banned', 'pending'].includes(status)) {
+    return;
+  }
+
+  const admin = createAdminClient();
+
+  if (status === 'approved') {
+    const { count } = await admin
+      .from('profiles')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'approved');
+
+    if ((count ?? 0) >= 15) {
+      redirect('/admin?error=' + encodeURIComponent('Member limit (15) reached.'));
+    }
+  }
+
+  await admin
+    .from('profiles')
+    .update({
+      status,
+      approved_at: status === 'approved' ? new Date().toISOString() : null,
+    })
+    .eq('id', memberId);
+
+  revalidatePath('/admin');
+  revalidatePath('/');
+}
+
+export async function sendShout(formData: FormData) {
+  const { user } = await requireApprovedMember();
+  const message = String(formData.get('message') || '').trim();
+  if (!message) return;
+
+  const supabase = await createClient();
+  await supabase.from('shouts').insert({
+    author_id: user.id,
+    message: message.slice(0, 280),
+  });
+
+  revalidatePath('/');
+}
+
+export async function createPost(formData: FormData) {
+  const { user } = await requireApprovedMember();
+  const content = String(formData.get('content') || '').trim();
+  if (!content) return;
+
+  const supabase = await createClient();
+  await supabase.from('posts').insert({ author_id: user.id, content: content.slice(0, 1000) });
+  revalidatePath('/');
+}
+
+export async function createPlan(formData: FormData) {
+  const { user } = await requireApprovedMember();
+  const title = String(formData.get('title') || '').trim();
+  const details = String(formData.get('details') || '').trim();
+  const eventDate = String(formData.get('event_date') || '').trim();
+  if (!title) return;
+
+  const supabase = await createClient();
+  await supabase.from('plans').insert({ author_id: user.id, title, details, event_date: eventDate });
+  revalidatePath('/plans');
+}
+
+export async function addMediaItem(formData: FormData) {
+  const { user } = await requireApprovedMember();
+  const title = String(formData.get('title') || '').trim();
+  const category = String(formData.get('category') || 'music').trim();
+  const note = String(formData.get('note') || '').trim();
+  if (!title) return;
+
+  const supabase = await createClient();
+  await supabase.from('media_items').insert({ author_id: user.id, title, category, note });
+  revalidatePath('/media');
+}
+
+export async function signGuestbook(formData: FormData) {
+  const { user } = await requireApprovedMember();
+  const message = String(formData.get('message') || '').trim();
+  if (!message) return;
+
+  const supabase = await createClient();
+  await supabase.from('guestbook_entries').insert({ author_id: user.id, message: message.slice(0, 500) });
+  revalidatePath('/guestbook');
+}
+
+export async function addGalleryItem(formData: FormData) {
+  const { user } = await requireApprovedMember();
+  const imageUrl = String(formData.get('image_url') || '').trim();
+  const caption = String(formData.get('caption') || '').trim();
+  if (!imageUrl) return;
+
+  const supabase = await createClient();
+  await supabase.from('gallery_items').insert({ author_id: user.id, image_url: imageUrl, caption });
+  revalidatePath('/gallery');
+}
+
+export async function updateProfile(formData: FormData) {
+  const { user } = await requireApprovedMember();
+  const displayName = String(formData.get('display_name') || '').trim();
+  const bio = String(formData.get('bio') || '').trim();
+  if (!displayName) return;
+
+  const supabase = await createClient();
+  await supabase.from('profiles').update({ display_name: displayName, bio }).eq('id', user.id);
+  revalidatePath('/settings');
+  revalidatePath('/members');
+  revalidatePath('/');
+}
