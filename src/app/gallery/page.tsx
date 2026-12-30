@@ -2,49 +2,45 @@ export const instant = false;
 
 import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
-import { addGalleryItem } from '@/app/actions';
 import ClubShell from '@/components/ClubShell';
+import GalleryClient, { type GalleryItemRow } from '@/components/GalleryClient';
 
-export default async function GalleryPage() {
+export default async function GalleryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const params = await searchParams;
   const { profile } = await requireApprovedMember();
   const supabase = await createClient();
+
   const [{ data: items }, { count: memberCount }] = await Promise.all([
     supabase
       .from('gallery_items')
-      .select('id, image_url, caption, profiles(display_name)')
-      .order('created_at', { ascending: false }),
-    supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('status', 'approved'),
+      .select('id, author_id, image_url, storage_path, caption, created_at, profiles(display_name)')
+      .order('created_at', { ascending: false })
+      .limit(60),
+    supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('status', 'approved'),
   ]);
+
+  const rows: GalleryItemRow[] = (items ?? []).map((item) => ({
+    id: item.id,
+    author_id: item.author_id,
+    image_url: item.image_url ?? null,
+    storage_path: (item as { storage_path?: string | null }).storage_path ?? null,
+    caption: item.caption ?? null,
+    created_at: item.created_at,
+    author_name: (item.profiles as { display_name?: string } | null)?.display_name || 'member',
+  }));
 
   return (
     <ClubShell profile={profile} title="gallery" activePath="/gallery" memberCount={memberCount}>
-      <section className="retro-window">
-        <div className="retro-titlebar">add photo (paste image url)</div>
-        <form action={addGalleryItem} className="p-4 space-y-2.5 text-xs">
-          <input name="image_url" type="url" required placeholder="https://..." className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
-          <input name="caption" type="text" placeholder="caption (optional)" className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
-          <button type="submit" className="retro-btn font-bold px-4 py-1.5">post photo</button>
-        </form>
-      </section>
-
-      <section className="retro-window">
-        <div className="retro-titlebar">club photos</div>
-        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-          {!items?.length ? (
-            <p className="text-[#5e5548]">No photos yet — paste an image link above to start the wall.</p>
-          ) : (
-            items.map((item) => (
-              <div key={item.id} className="border border-[#26201a] rounded bg-[#fbf8f1] p-2 space-y-1.5">
-                <img src={item.image_url} alt={item.caption || 'gallery'} className="w-full h-44 object-cover rounded border border-[#26201a]" />
-                {item.caption && <p className="leading-snug">{item.caption}</p>}
-                <p className="text-[11px] text-[#5e5548]">
-                  by {(item.profiles as { display_name?: string } | null)?.display_name || 'member'}
-                </p>
-              </div>
-            ))
-          )}
-        </div>
-      </section>
+      <GalleryClient
+        items={rows}
+        currentUserId={profile.id}
+        isAdmin={profile.role === 'admin'}
+        initialError={params.error}
+      />
     </ClubShell>
   );
 }
