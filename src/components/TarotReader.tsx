@@ -303,61 +303,27 @@ export default function TarotReader({
                     aria-label={`Flip ${card.name} card`}
                     className={`tarot-flip-inner text-left cursor-pointer ${isFlipped ? 'is-flipped' : ''}`}
                   >
-                    {/* FRONT — VICTORIAN ETCHED PLATE */}
+                    {/* FRONT — ARTWORK ONLY */}
                     <div
-                      className="tarot-face flex flex-col justify-between border-[3px] border-[#2c2119] bg-[#110e12] p-2.5 text-[#e8dcc2]"
+                      className="tarot-face overflow-hidden border-[3px] border-[#2c2119] bg-[#110e12]"
                       style={{
                         boxShadow: 'inset 0 0 0 2px #5c1922, 5px 5px 0 #120e0c',
                       }}
                     >
-                      <div className="flex h-full flex-col justify-between border border-dashed border-[#8c7355]/70 p-2.5">
-                        <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#b8a586]">
-                          <span>† {card.position}</span>
-                          <span>{card.num}</span>
-                        </div>
-
-                        <div className="flex flex-col items-center justify-center gap-2 py-2">
-                          <div className="relative h-36 w-full overflow-hidden border border-[#8c7355]/70 bg-[#0b090c]">
-                            <img
-                              src={`/tarot/${card.slug}.webp`}
-                              alt={card.name}
-                              onError={(e) => {
-                                e.currentTarget.style.display = 'none';
-                              }}
-                              className={`h-full w-full object-cover contrast-125 sepia-[0.25] ${
-                                card.isReversed ? 'rotate-180' : ''
-                              }`}
-                            />
-                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                              <CardGlyph
-                                name={card.icon}
-                                className={`h-10 w-10 text-[#e8dcc2]/35 ${
-                                  card.isReversed ? 'rotate-180' : ''
-                                }`}
-                              />
-                            </div>
-                          </div>
-                          <h3
-                            className="text-center text-2xl tracking-wide text-[#f4ead2]"
-                            style={{ fontFamily: 'var(--font-gothic)' }}
-                          >
-                            {card.name}
-                          </h3>
-                          <span className="font-mono text-[9px] italic tracking-wider text-[#8c7355]">
-                            {card.omen}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center justify-between border-t border-dashed border-[#8c7355]/50 pt-1.5 font-mono text-[9px] uppercase tracking-widest">
-                          <span className={card.isReversed ? 'text-[#f26ca7]' : 'text-[#4a8fe7]'}>
-                            {card.isReversed ? 'reversed' : 'upright'}
-                          </span>
-                          <span className="text-[#b8a586]">click to read →</span>
-                        </div>
-                      </div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/tarot/${card.slug}.webp`}
+                        alt={card.name}
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                        className={`h-full w-full object-cover contrast-125 sepia-[0.2] ${
+                          card.isReversed ? 'rotate-180' : ''
+                        }`}
+                      />
                     </div>
 
-                    {/* BACK — AGED PARCHMENT MEANING */}
+                    {/* BACK — MEANING & DETAILS */}
                     <div
                       className="tarot-face tarot-face-back flex flex-col justify-between border-[3px] border-[#2c2119] bg-gradient-to-b from-[#efe2c4] to-[#dfd0ae] p-2.5 text-[#2c2119]"
                       style={{
@@ -366,7 +332,7 @@ export default function TarotReader({
                     >
                       <div className="flex h-full flex-col justify-between border border-[#5c1922]/60 p-3">
                         <div className="flex items-center justify-between border-b border-dashed border-[#5c1922]/50 pb-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#5c1922]">
-                          <span>{card.position}</span>
+                          <span>{card.num} · {card.position}</span>
                           <span>{card.isReversed ? 'REVERSED' : 'UPRIGHT'}</span>
                         </div>
 
@@ -377,6 +343,9 @@ export default function TarotReader({
                           >
                             {card.name}
                           </h3>
+                          <p className="text-center font-mono text-[9px] italic text-[#5e5548]">
+                            {card.omen}
+                          </p>
                           <p
                             className="text-center text-xs leading-relaxed text-[#3b2e23]"
                             style={{ fontFamily: 'var(--font-serif)' }}
@@ -386,11 +355,12 @@ export default function TarotReader({
                         </div>
 
                         <div className="border-t border-dashed border-[#5c1922]/40 pt-1.5 text-center font-mono text-[9px] uppercase tracking-widest text-[#5c1922]">
-                          ← flip back
+                          ← flip to art
                         </div>
                       </div>
                     </div>
-                  </button>
+                  </div>
+                </button>
                 </div>
               );
             })}
