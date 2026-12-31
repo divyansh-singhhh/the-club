@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { sendShout } from '@/app/actions';
 
@@ -8,7 +8,7 @@ type Shout = {
   id: string;
   message: string;
   created_at: string;
-  profiles: { display_name?: string } | null;
+  profiles: { display_name?: string; username?: string } | null;
 };
 
 function formatTime(iso?: string) {
@@ -23,6 +23,7 @@ function formatTime(iso?: string) {
 
 export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[] }) {
   const [shouts, setShouts] = useState<Shout[]>(initialShouts);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     setShouts(initialShouts);
@@ -37,30 +38,65 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'shouts' },
         async (payload) => {
-          const newRow = payload.new as Record<string, string | undefined>;
-          const id = newRow.id;
+          console.log('Realtime shout payload:', payload);
+          const row = payload.new as Record<string, string | undefined>;
+          const id = row.id;
           if (!id) return;
 
-          const { data: fullShout } = await supabase
-            .from('shouts')
-            .select('id, message, created_at, profiles(display_name, username)')
-            .eq('id', id)
-            .single();
+          // Pull message text from whatever column name your table uses
+          const message = row.message ?? row.body ?? row.content ?? '';
+          const authorId = row.author_id ?? row.user_id;
 
-          if (!fullShout) return;
+          let displayName = 'member';
+          if (authorId) {
+            const { data: profile } = await supabase
+              .from('profiles')
+              .select('display_name, username')
+              .eq('id', authorId)
+              .maybeSingle();
+            if (profile?.display_name) displayName = profile.display_name;
+          }
+
+          // Fallback: if payload didn't have the message text, fetch the row directly
+          let finalMessage = message;
+          let finalCreatedAt = row.created_at ?? new Date().toISOString();
+          if (!finalMessage) {
+            const { data: fullRow } = await supabase
+              .from('shouts')
+              .select('message, created_at')
+              .eq('id', id)
+              .maybeSingle();
+            if (fullRow?.message) finalMessage = fullRow.message;
+            if (fullRow?.created_at) finalCreatedAt = fullRow.created_at;
+          }
 
           setShouts((prev) => {
-            if (prev.some((s) => s.id === fullShout.id)) return prev;
-            return [fullShout as unknown as Shout, ...prev].slice(0, 25);
+            if (prev.some((s) => s.id === id)) return prev;
+            return [
+              {
+                id,
+                message: finalMessage || '(empty)',
+                created_at: finalCreatedAt,
+                profiles: { display_name: displayName },
+              },
+              ...prev,
+            ].slice(0, 25);
           });
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        console.log('Shoutbox realtime status:', status);
+      });
 
     return () => {
       supabase.removeChannel(channel);
     };
   }, []);
+
+  async function handleAction(formData: FormData) {
+    formRef.current?.reset();
+    await sendShout(formData);
+  }
 
   return (
     <section className="dark-widget rounded overflow-hidden">
@@ -83,7 +119,7 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
           ))
         )}
       </div>
-      <form action={sendShout} className="p-2.5 border-t border-[#4a453e] flex gap-1.5">
+      <form ref={formRef} action={handleAction} className="p-2.5 border-t border-[#4a453e] flex gap-1.5">
         <input
           type="text"
           name="message"
