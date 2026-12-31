@@ -25,6 +25,10 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
   const [shouts, setShouts] = useState<Shout[]>(initialShouts);
 
   useEffect(() => {
+    setShouts(initialShouts);
+  }, [initialShouts]);
+
+  useEffect(() => {
     const supabase = createClient();
 
     const channel = supabase
@@ -33,24 +37,21 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'shouts' },
         async (payload) => {
-          const newRow = payload.new as { id: string; message: string; created_at: string; author_id: string };
-          const { data: profile } = await supabase
-            .from('profiles')
-            .select('display_name')
-            .eq('id', newRow.author_id)
+          const newRow = payload.new as Record<string, string | undefined>;
+          const id = newRow.id;
+          if (!id) return;
+
+          const { data: fullShout } = await supabase
+            .from('shouts')
+            .select('id, message, created_at, profiles(display_name, username)')
+            .eq('id', id)
             .single();
 
+          if (!fullShout) return;
+
           setShouts((prev) => {
-            if (prev.some((s) => s.id === newRow.id)) return prev;
-            return [
-              {
-                id: newRow.id,
-                message: newRow.message,
-                created_at: newRow.created_at,
-                profiles: profile ?? { display_name: 'member' },
-              },
-              ...prev,
-            ].slice(0, 25);
+            if (prev.some((s) => s.id === fullShout.id)) return prev;
+            return [fullShout as unknown as Shout, ...prev].slice(0, 25);
           });
         }
       )
