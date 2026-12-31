@@ -54,15 +54,15 @@ export default async function HomePage() {
           <div className="flex items-center gap-2 text-[#f26ca7]">
             <ClubIcon name="live" className="h-3.5 w-3.5 animate-pulse" />
             <span>signal.locked</span>
-            <span className="hidden sm:inline text-[#7b88a8]">//</span>
+            <span className="hidden sm:inline text-[#7b88a8]">{'//'}</span>
             <span className="hidden sm:inline text-[#4a8fe7]">node.01</span>
           </div>
           <div className="marquee-track max-w-[460px] hidden md:block text-[#d8ccb4]">
             <span>
-              THE-CLUB // 15-SEAT PRIVATE LEDGER // IST ASIA-KOLKATA // LIVE SHOUTS PURGED EVERY 24H // NO EXPORTS //&nbsp;
+              THE-CLUB {'//'} 15-SEAT PRIVATE LEDGER {'//'} IST ASIA-KOLKATA {'//'} LIVE SHOUTS PURGED EVERY 24H {'//'} NO EXPORTS {'//'}&nbsp;
             </span>
             <span>
-              THE-CLUB // 15-SEAT PRIVATE LEDGER // IST ASIA-KOLKATA // LIVE SHOUTS PURGED EVERY 24H // NO EXPORTS //&nbsp;
+              THE-CLUB {'//'} 15-SEAT PRIVATE LEDGER {'//'} IST ASIA-KOLKATA {'//'} LIVE SHOUTS PURGED EVERY 24H {'//'} NO EXPORTS {'//'}&nbsp;
             </span>
           </div>
           <div className="flex items-center gap-2">
