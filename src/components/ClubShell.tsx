@@ -39,6 +39,7 @@ const NAV_ITEMS = [
   { label: 'polls', icon: Sparkles, href: '/plans' },
   { label: 'music', icon: Disc3, href: '/media' },
   { label: 'members', icon: Users, href: '/members' },
+  { label: 'tarot', icon: Sparkles, href: '/tarot' },
   { label: 'settings', icon: Settings, href: '/settings' },
   { label: 'admin', icon: KeyRound, href: '/admin' },
 ];
