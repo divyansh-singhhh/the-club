@@ -14,6 +14,11 @@ import {
   Flame,
   Crown,
   KeyRound,
+  Gem,
+  Bell,
+  Droplets,
+  Scale,
+  Shield,
   Hourglass,
   Compass,
   Ghost,
@@ -39,7 +44,29 @@ type Card = {
   omen: string;
   upright: string;
   reversed: string;
-  icon: 'compass' | 'wand' | 'eye' | 'crown' | 'heart' | 'flame' | 'ghost' | 'orbit' | 'hourglass' | 'skull' | 'moon' | 'zap' | 'star' | 'sun' | 'globe' | 'key';
+  icon:
+    | 'compass'
+    | 'wand'
+    | 'eye'
+    | 'crown'
+    | 'heart'
+    | 'flame'
+    | 'ghost'
+    | 'orbit'
+    | 'hourglass'
+    | 'skull'
+    | 'moon'
+    | 'zap'
+    | 'star'
+    | 'sun'
+    | 'globe'
+    | 'key'
+    | 'sparkles'
+    | 'shield'
+    | 'scale'
+    | 'droplets'
+    | 'bell'
+    | 'gem';
 };
 
 type DrawnCard = Card & {
@@ -48,150 +75,28 @@ type DrawnCard = Card & {
 };
 
 const DECK: Card[] = [
-  {
-    num: '0',
-    name: 'THE FOOL',
-    slug: 'fool',
-    omen: 'cliffside & blindfold',
-    icon: 'compass',
-    upright: 'Zero plan, maximum confidence. Honestly it might actually work out.',
-    reversed: 'You are about to do something mildly dumb just for the plot.',
-  },
-  {
-    num: 'I',
-    name: 'THE MAGICIAN',
-    slug: 'magician',
-    omen: 'iron key & wax seal',
-    icon: 'wand',
-    upright: 'You have the tools. Stop stalling and ship the thing already.',
-    reversed: 'Suspicious amount of energy spent doing everything except the task.',
-  },
-  {
-    num: 'II',
-    name: 'HIGH PRIESTESS',
-    slug: 'high-priestess',
-    omen: 'veiled mirror',
-    icon: 'eye',
-    upright: 'Trust the gut feeling. Something is definitely going on behind the curtain.',
-    reversed: 'You know the answer, you just do not want to admit it out loud.',
-  },
-  {
-    num: 'IV',
-    name: 'THE EMPEROR',
-    slug: 'emperor',
-    omen: 'stone throne',
-    icon: 'crown',
-    upright: 'Locked in. Discipline actually pays off this week.',
-    reversed: 'Control-freak energy detected. Let one thing slide.',
-  },
-  {
-    num: 'VI',
-    name: 'THE LOVERS',
-    slug: 'lovers',
-    omen: 'twin daggers',
-    icon: 'heart',
-    upright: 'Big choice coming up. Pick the option that will not annoy you tomorrow.',
-    reversed: 'Mixed signals everywhere. Do not text back at 2 AM.',
-  },
-  {
-    num: 'VIII',
-    name: 'STRENGTH',
-    slug: 'strength',
-    omen: 'tamed embers',
-    icon: 'flame',
-    upright: 'Quiet menace energy. You are handling chaos better than you think.',
-    reversed: 'Running on fumes and caffeine. Go drink water.',
-  },
-  {
-    num: 'IX',
-    name: 'THE HERMIT',
-    slug: 'hermit',
-    omen: 'dim lantern',
-    icon: 'ghost',
-    upright: 'Ghost mode activated. Solitude is fixing your brain right now.',
-    reversed: 'You have been in the cave too long. Answer a message.',
-  },
-  {
-    num: 'X',
-    name: 'WHEEL OF FORTUNE',
-    slug: 'wheel-of-fortune',
-    omen: 'clockwork sigil',
-    icon: 'orbit',
-    upright: 'Sudden plot twist in your favor. Take the W without overthinking it.',
-    reversed: 'Same loop, different day. Break one small habit today.',
-  },
-  {
-    num: 'XII',
-    name: 'HANGED MAN',
-    slug: 'hanged-man',
-    omen: 'stopped glass',
-    icon: 'hourglass',
-    upright: 'Stuck in loading screen mode, but it is actually teaching you patience.',
-    reversed: 'Forcing a result that clearly is not ready yet.',
-  },
-  {
-    num: 'XIII',
-    name: 'DEATH',
-    slug: 'death',
-    omen: 'pale scythe',
-    icon: 'skull',
-    upright: 'End of an era. Drop the dead weight and move on cleanly.',
-    reversed: 'Still clinging to something that expired three weeks ago.',
-  },
-  {
-    num: 'XV',
-    name: 'THE DEVIL',
-    slug: 'devil',
-    omen: 'gilded lock',
-    icon: 'key',
-    upright: 'Unhinged obsession arc incoming. At least it will not be boring.',
-    reversed: 'Breaking a bad loop. Small victory, still counts.',
-  },
-  {
-    num: 'XVI',
-    name: 'THE TOWER',
-    slug: 'tower',
-    omen: 'struck spire',
-    icon: 'zap',
-    upright: 'Chaos clears the board. Something shaky finally snaps so you can rebuild.',
-    reversed: 'You barely dodged a disaster. Do not tempt fate twice.',
-  },
-  {
-    num: 'XVII',
-    name: 'THE STAR',
-    slug: 'star',
-    omen: 'cold light',
-    icon: 'star',
-    upright: 'Rare calm energy. The next few days are actually looking decent.',
-    reversed: 'Doomscrolling is stealing your momentum. Close the tab.',
-  },
-  {
-    num: 'XVIII',
-    name: 'THE MOON',
-    slug: 'moon',
-    omen: 'moth & eclipse',
-    icon: 'moon',
-    upright: 'Weird dreams, vague vibes, half-truths. Wait for morning clarity.',
-    reversed: 'The fog lifts. You finally see the situation for what it is.',
-  },
-  {
-    num: 'XIX',
-    name: 'THE SUN',
-    slug: 'sun',
-    omen: 'gilded halo',
-    icon: 'sun',
-    upright: 'Main character week. Actually enjoy it instead of waiting for a catch.',
-    reversed: 'Good news is there, you are just being stubbornly pessimistic.',
-  },
-  {
-    num: 'XXI',
-    name: 'THE WORLD',
-    slug: 'world',
-    omen: 'brass compass',
-    icon: 'globe',
-    upright: 'Chapter closed cleanly. Take the lap and pick the next side quest.',
-    reversed: '95% done. Stop leaving the last 5% on read.',
-  },
+  { num: '0', name: 'THE FOOL', slug: 'fool', omen: 'cliffside & blindfold', icon: 'compass', upright: 'Zero plan, maximum confidence. Honestly it might actually work out.', reversed: 'You are about to do something mildly dumb just for the plot.' },
+  { num: 'I', name: 'THE MAGICIAN', slug: 'magician', omen: 'iron key & wax seal', icon: 'wand', upright: 'You have the tools. Stop stalling and ship the thing already.', reversed: 'Suspicious amount of energy spent doing everything except the task.' },
+  { num: 'II', name: 'HIGH PRIESTESS', slug: 'high-priestess', omen: 'veiled mirror', icon: 'eye', upright: 'Trust the gut feeling. Something is definitely going on behind the curtain.', reversed: 'You know the answer, you just do not want to admit it out loud.' },
+  { num: 'III', name: 'THE EMPRESS', slug: 'empress', omen: 'velvet & ivy', icon: 'gem', upright: 'Good taste, stacked energy, things actually grow when you leave them alone.', reversed: 'Overgiving or over-curating until you burn out.' },
+  { num: 'IV', name: 'THE EMPEROR', slug: 'emperor', omen: 'stone throne', icon: 'crown', upright: 'Locked in. Discipline actually pays off this week.', reversed: 'Control-freak energy detected. Let one thing slide.' },
+  { num: 'V', name: 'THE HIEROPHANT', slug: 'hierophant', omen: 'cathedral keys', icon: 'key', upright: 'Follow the proven playbook—or at least learn the rules before breaking them.', reversed: 'Performative tradition. Question who actually wrote that rule.' },
+  { num: 'VI', name: 'THE LOVERS', slug: 'lovers', omen: 'twin daggers', icon: 'heart', upright: 'Big choice coming up. Pick the option that will not annoy you tomorrow.', reversed: 'Mixed signals everywhere. Do not text back at 2 AM.' },
+  { num: 'VII', name: 'THE CHARIOT', slug: 'chariot', omen: 'obsidian reins', icon: 'shield', upright: 'Tunnel vision wins. Steer hard and ignore the side chatter.', reversed: 'Flooring the gas while steering in two directions.' },
+  { num: 'VIII', name: 'STRENGTH', slug: 'strength', omen: 'tamed embers', icon: 'flame', upright: 'Quiet menace energy. You are handling chaos better than you think.', reversed: 'Running on fumes and caffeine. Go drink water.' },
+  { num: 'IX', name: 'THE HERMIT', slug: 'hermit', omen: 'dim lantern', icon: 'ghost', upright: 'Ghost mode activated. Solitude is fixing your brain right now.', reversed: 'You have been in the cave too long. Answer a message.' },
+  { num: 'X', name: 'WHEEL OF FORTUNE', slug: 'wheel-of-fortune', omen: 'clockwork sigil', icon: 'orbit', upright: 'Sudden plot twist in your favor. Take the W without overthinking it.', reversed: 'Same loop, different day. Break one small habit today.' },
+  { num: 'XI', name: 'JUSTICE', slug: 'justice', omen: 'cold balance', icon: 'scale', upright: 'Receipts catch up. Fair outcome if you keep your hands clean.', reversed: 'Dodging accountability or grading yourself way too harshly.' },
+  { num: 'XII', name: 'HANGED MAN', slug: 'hanged-man', omen: 'stopped glass', icon: 'hourglass', upright: 'Stuck in loading screen mode, but it is actually teaching you patience.', reversed: 'Forcing a result that clearly is not ready yet.' },
+  { num: 'XIII', name: 'DEATH', slug: 'death', omen: 'pale scythe', icon: 'skull', upright: 'End of an era. Drop the dead weight and move on cleanly.', reversed: 'Still clinging to something that expired three weeks ago.' },
+  { num: 'XIV', name: 'TEMPERANCE', slug: 'temperance', omen: 'silver chalices', icon: 'droplets', upright: 'Dial the caffeine and drama back by 20%. Steady wins.', reversed: 'All-or-nothing extremes right when you need pacing.' },
+  { num: 'XV', name: 'THE DEVIL', slug: 'devil', omen: 'gilded lock', icon: 'sparkles', upright: 'Unhinged obsession arc incoming. At least it will not be boring.', reversed: 'Breaking a bad loop. Small victory, still counts.' },
+  { num: 'XVI', name: 'THE TOWER', slug: 'tower', omen: 'struck spire', icon: 'zap', upright: 'Chaos clears the board. Something shaky finally snaps so you can rebuild.', reversed: 'You barely dodged a disaster. Do not tempt fate twice.' },
+  { num: 'XVII', name: 'THE STAR', slug: 'star', omen: 'cold light', icon: 'star', upright: 'Rare calm energy. The next few days are actually looking decent.', reversed: 'Doomscrolling is stealing your momentum. Close the tab.' },
+  { num: 'XVIII', name: 'THE MOON', slug: 'moon', omen: 'moth & eclipse', icon: 'moon', upright: 'Weird dreams, vague vibes, half-truths. Wait for morning clarity.', reversed: 'The fog lifts. You finally see the situation for what it is.' },
+  { num: 'XIX', name: 'THE SUN', slug: 'sun', omen: 'gilded halo', icon: 'sun', upright: 'Main character week. Actually enjoy it instead of waiting for a catch.', reversed: 'Good news is there, you are just being stubbornly pessimistic.' },
+  { num: 'XX', name: 'JUDGEMENT', slug: 'judgement', omen: 'iron trumpet', icon: 'bell', upright: 'Wake-up call that actually clarifies your next move.', reversed: 'Second-guessing a decision you already made.' },
+  { num: 'XXI', name: 'THE WORLD', slug: 'world', omen: 'brass compass', icon: 'globe', upright: 'Chapter closed cleanly. Take the lap and pick the next side quest.', reversed: '95% done. Stop leaving the last 5% on read.' },
 ];
 
 const POSITIONS: Array<'PAST' | 'PRESENT' | 'NEXT'> = ['PAST', 'PRESENT', 'NEXT'];
@@ -215,6 +120,12 @@ function CardGlyph({ name, className }: { name: Card['icon']; className?: string
     case 'moon': return <Moon className={cls} />;
     case 'sun': return <Sun className={cls} />;
     case 'globe': return <Globe className={cls} />;
+    case 'sparkles': return <Sparkles className={cls} />;
+    case 'shield': return <Shield className={cls} />;
+    case 'scale': return <Scale className={cls} />;
+    case 'droplets': return <Droplets className={cls} />;
+    case 'bell': return <Bell className={cls} />;
+    case 'gem': return <Gem className={cls} />;
   }
 }
 
