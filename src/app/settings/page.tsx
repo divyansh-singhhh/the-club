@@ -1,3 +1,4 @@
+import Image from 'next/image';
 export const instant = false;
 
 import { requireApprovedMember } from '@/lib/auth-guard';
@@ -37,9 +38,11 @@ export default async function SettingsPage() {
         <form action={updateAvatar} className="p-4 flex flex-wrap items-center gap-4 bg-[#f6f1e6]">
           <div className="h-16 w-16 shrink-0 overflow-hidden rounded-sm border-2 border-[#2c2119] bg-[#e6dfd1] flex items-center justify-center font-mono text-xl font-bold text-[#5c1922]">
             {(profile as { avatar_url?: string | null }).avatar_url ? (
-              <img
+              <Image
                 src={(profile as { avatar_url?: string | null }).avatar_url!}
                 alt={profile.display_name}
+                width={64}
+                height={64}
                 className="h-full w-full object-cover"
               />
             ) : (

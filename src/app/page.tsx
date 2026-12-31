@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ClubIcon } from '@/components/ClubIcon';
 export const instant = false;
 
@@ -228,9 +229,11 @@ export default async function HomePage() {
                 <div className="flex items-start gap-3">
                   <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden border-2 border-[#2c2119] bg-[#131a2e] font-mono text-sm font-bold text-[#f4ead2] shadow-[3px_3px_0_#f26ca7]">
                     {(profile as { avatar_url?: string | null }).avatar_url ? (
-                      <img
+                      <Image
                         src={(profile as { avatar_url?: string | null }).avatar_url!}
                         alt={profile.display_name}
+                        width={48}
+                        height={48}
                         className="h-full w-full object-cover"
                       />
                     ) : (
@@ -299,9 +302,11 @@ export default async function HomePage() {
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border-2 border-[#2c2119] bg-[#131a2e] font-mono text-xs font-bold text-[#f4ead2] shadow-[2px_2px_0_#4a8fe7]">
                               {author?.avatar_url ? (
-                                <img
+                                <Image
                                   src={author.avatar_url}
                                   alt={name}
+                                  width={40}
+                                  height={40}
                                   className="h-full w-full object-cover"
                                 />
                               ) : (
