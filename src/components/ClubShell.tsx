@@ -66,7 +66,7 @@ export default function ClubShell({
     <div className="vault-backdrop min-h-screen px-4 py-5 sm:px-8 sm:py-7">
       <div className="mx-auto max-w-[1280px] space-y-6">
         {/* CHROME ZINE BANNER */}
-        <header className="chrome-bevel tape-strip relative px-4 py-5 text-center sm:px-8 sm:py-6">
+        <header className="chrome-bevel relative px-4 py-5 text-center sm:px-8 sm:py-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5">
             <span className="hidden font-mono text-xs tracking-widest text-[#4a8fe7] sm:inline" aria-hidden="true">
               {'[//]'}
@@ -95,7 +95,7 @@ export default function ClubShell({
             {title} {'//'} welcome back, {memberLabel} • {String(safeCount).padStart(2, '0')} / 15 MEMBERS
           </p>
 
-          <div className="marquee-wrap crt-strip mt-3 overflow-hidden border-2 border-[#2c2119] bg-[#131a2e] py-1 text-[11px] text-[#f4ead2]">
+          <div className="marquee-wrap crt-strip mt-3 w-full max-w-full overflow-hidden border-2 border-[#2c2119] bg-[#131a2e] py-1 text-[11px] text-[#f4ead2]">
             <div className="marquee-track gap-8 px-4" style={{ fontFamily: 'var(--font-mono)' }}>
               <span>WELCOME TO THE CLUB {'//'} PRIVATE ARCHIVE</span>
               <span>ROTATION: ARCTIC MONKEYS • LANA DEL REY • TV GIRL</span>
@@ -110,8 +110,8 @@ export default function ClubShell({
         {/* 3-COLUMN LAYOUT */}
         <main className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* LEFT RAIL */}
-          <aside className="space-y-6 lg:col-span-3">
-            <section className="feed-card-max tape-strip p-4">
+          <aside className="min-w-0 space-y-6 lg:col-span-3">
+            <section className="feed-card-max p-4">
               <h2
                 className="mb-3 border-b border-dashed border-[#8c7355]/70 pb-1.5 text-center text-2xl font-bold text-[#5c1922]"
                 style={{ fontFamily: 'var(--font-serif)' }}
@@ -139,7 +139,7 @@ export default function ClubShell({
             </section>
 
             {/* Club Card */}
-            <section className="feed-card-max tape-strip p-4">
+            <section className="feed-card-max p-4">
               <div className="mb-2.5 flex items-center justify-between border-b border-dashed border-[#8c7355]/60 pb-1">
                 <h3
                   className="text-xl font-bold text-[#2c2119]"
@@ -191,7 +191,7 @@ export default function ClubShell({
           </aside>
 
           {/* CENTER FEED */}
-          <section className="space-y-5 lg:col-span-6">
+          <section className="min-w-0 space-y-5 lg:col-span-6">
             <div>
               <div className="folder-tab flex items-center gap-1.5">
                 <Pin className="h-3.5 w-3.5 text-[#5c1922]" />
@@ -209,8 +209,8 @@ export default function ClubShell({
           </section>
 
           {/* RIGHT RAIL */}
-          <aside className="space-y-6 lg:col-span-3">
-            <div className="feed-card-max tape-strip overflow-hidden border-[#5c1922]">
+          <aside className="min-w-0 space-y-6 lg:col-span-3">
+            <div className="feed-card-max overflow-hidden border-[#5c1922]">
               <div className="header-crimson flex items-center justify-between px-3 py-2">
                 <span className="text-lg font-bold tracking-wide" style={{ fontFamily: 'var(--font-serif)' }}>
                   Shoutbox {'//'} Live
@@ -222,7 +222,7 @@ export default function ClubShell({
               </div>
             </div>
 
-            <section className="feed-card-max tape-strip p-4">
+            <section className="feed-card-max p-4">
               <div className="mb-2 flex items-center justify-between border-b border-dashed border-[#8c7355]/70 pb-1">
                 <h3
                   className="text-xl font-bold text-[#5c1922]"
