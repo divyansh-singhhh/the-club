@@ -116,7 +116,7 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
           shouts.map((s) => (
             <div key={s.id} className="border-b border-[#2e2b28] pb-2 space-y-0.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[#ebd996] font-bold">{s.profiles?.display_name || 'member'}</span>
+                <span className="text-[#5c1922] font-bold">{s.profiles?.display_name || 'member'}</span>
                 <span className="text-[10px] text-[#8f877b]">{formatTime(s.created_at)}</span>
               </div>
               <p className="leading-snug">{s.message}</p>
