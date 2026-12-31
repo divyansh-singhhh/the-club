@@ -17,10 +17,16 @@ export default async function PlansPage() {
     supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('status', 'approved'),
   ]);
 
+  
+  const { data: events } = await supabase
+    .from('club_events')
+    .select('id, title, event_date, note')
+    .order('event_date', { ascending: true });
+
   return (
     <ClubShell profile={profile} title="plans & polls" activePath="/plans" memberCount={memberCount}>
       <div className="mb-5">
-        <DeskCalendar />
+        <DeskCalendar initialEvents={events ?? []} />
       </div>
 
       <section className="retro-window">
