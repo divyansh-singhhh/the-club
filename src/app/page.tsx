@@ -44,7 +44,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen py-0 lg:py-6 px-0 lg:px-6">
-      <div className="max-w-[1280px] mx-auto card-lace tape-corners lace-edge">
+      <div className="max-w-[1280px] mx-auto card-lace lace-edge">
         <header className="border-b border-[#26201a] bg-[#d6cec0] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-gothic text-3xl sm:text-4xl leading-none">the-club</h1>
@@ -61,7 +61,7 @@ export default async function HomePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[210px_1fr_300px] gap-4 p-3 sm:p-5 pb-24 lg:pb-5">
           <aside className="space-y-3">
-            <div className="card-lace tape-corners">
+            <div className="card-lace">
               <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">directory</div>
               <nav className="p-2.5 flex flex-wrap lg:flex-col gap-1.5 text-xs">
                 <Link href="/" className="retro-btn text-left font-bold bg-[#e6dfd1] border-[#7a1212] px-2.5 py-1.5">
@@ -87,36 +87,9 @@ export default async function HomePage() {
 
           <main className="space-y-4 min-w-0">
 
-      <div className="mb-5 space-y-4">
-        <div className="card-lace tape-corners overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#7d6549] bg-[#2c2119] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#f4ead2]">
-            <span>club_home.exe</span>
-            <span className="text-[#f26ca7]">● online</span>
-          </div>
-          <div className="crt-strip flex flex-wrap items-center justify-between gap-3 bg-[#1a1512] px-4 py-3 text-[#f4ead2]">
-            <div>
-              <p className="font-mono text-xs font-bold tracking-wider text-[#e6ecf5]">
-                ✦ WELCOME TO THE ARCHIVE ✦
-              </p>
-              <p className="mt-0.5 font-mono text-[10px] text-[#b8a99a]">
-                no algorithm • 15-member cap • pure scrapbook web
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              <span className="badge-88x31 bg-[#5c1922] text-[#f8f1df]">
-                <span>LIVE</span>
-                <span className="text-[#f3d299]">IST FEED</span>
-              </span>
-              <span className="badge-88x31 bg-[#2c2119] text-[#f4ead2]">
-                <span>V2.0</span>
-                <span className="text-[#4a8fe7]">Y2K MODE</span>
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
 
-            <section className="card-lace tape-corners">
+            <section className="card-lace">
               <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">share something with the club</div>
               <form action={createPost} className="p-4 space-y-2.5 text-xs">
                 <textarea
@@ -136,7 +109,7 @@ export default async function HomePage() {
               </form>
             </section>
 
-            <section className="card-lace tape-corners">
+            <section className="card-lace">
               <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">activity feed</div>
               <div className="p-4 space-y-3 text-sm">
                 {!posts?.length ? (
@@ -168,7 +141,7 @@ export default async function HomePage() {
           <aside className="space-y-4">
             <LiveShoutbox initialShouts={(shouts ?? []) as never} />
 
-            <section className="card-lace tape-corners">
+            <section className="card-lace">
               <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">update log</div>
               <div className="card-graph p-3.5 text-xs space-y-1.5 min-h-28">
                 {!updates?.length ? (

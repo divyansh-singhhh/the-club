@@ -260,3 +260,25 @@ input[placeholder="say something..."]::placeholder {
     transparent 3px
   );
 }
+
+
+/* === CLEANUP PASS: kill overlapping tape & boost readability === */
+.tape-corners::before,
+.tape-corners::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Crisp contrast for shoutbox author names & messages */
+.shoutbox-shell span,
+.shoutbox-shell p,
+.shoutbox-shell strong,
+.shoutbox-shell div {
+  color: #2c2119;
+}
+
+/* Keep the header crisp and flush */
+.header-crimson {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
