@@ -199,12 +199,38 @@ export async function signGuestbook(formData: FormData) {
 
 export async function addGalleryItem(formData: FormData) {
   const { user } = await requireApprovedMember();
-  const imageUrl = String(formData.get('image_url') || '').trim();
+  const supabase = await createClient();
+
+  const file = formData.get('image_file') as File | null;
+  let imageUrl = String(formData.get('image_url') || '').trim();
   const caption = String(formData.get('caption') || '').trim();
+
+  if (file && file.size > 0) {
+    if (file.size > 5 * 1024 * 1024) throw new Error('Max file size is 5MB');
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+    const path = `${user.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('gallery')
+      .upload(path, file, {
+        contentType: file.type || 'image/jpeg',
+        upsert: false,
+      });
+    if (uploadError) throw new Error(uploadError.message);
+
+    const { data: publicUrlData } = supabase.storage
+      .from('gallery')
+      .getPublicUrl(path);
+    imageUrl = publicUrlData.publicUrl;
+  }
+
   if (!imageUrl) return;
 
-  const supabase = await createClient();
-  await supabase.from('gallery_items').insert({ author_id: user.id, image_url: imageUrl, caption });
+  await supabase.from('gallery_items').insert({
+    author_id: user.id,
+    image_url: imageUrl,
+    caption,
+  });
   revalidatePath('/gallery');
 }
 

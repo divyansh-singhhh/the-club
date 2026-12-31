@@ -20,9 +20,16 @@ export default async function GalleryPage() {
   return (
     <ClubShell profile={profile} title="gallery" activePath="/gallery" memberCount={memberCount}>
       <section className="retro-window">
-        <div className="retro-titlebar">add photo (paste image url)</div>
+        <div className="retro-titlebar">add photo (upload file or paste url)</div>
         <form action={addGalleryItem} className="p-4 space-y-2.5 text-xs">
-          <input name="image_url" type="url" required placeholder="https://..." className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
+          <input
+            name="image_file"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2"
+          />
+          <p className="text-[10px] text-[#5e5548] uppercase tracking-wider">or paste an image url</p>
+          <input name="image_url" type="url" placeholder="https://..." className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
           <input name="caption" type="text" placeholder="caption (optional)" className="w-full border border-[#26201a] bg-[#fbf8f1] px-2.5 py-2" />
           <button type="submit" className="retro-btn font-bold px-4 py-1.5">post photo</button>
         </form>
