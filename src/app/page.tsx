@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { ClubIcon } from '@/components/ClubIcon';
 export const instant = false;
@@ -158,6 +159,13 @@ export default async function HomePage() {
                     <ClubIcon name="members" /> members
                   </span>
                   <span className="text-[10px] text-[#5c1922]">05</span>
+                </Link>
+                <Link
+                  href="/tarot"
+                  className="rail-link-max flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#2c2119]"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#f26ca7]" />
+                  <span>tarot</span>
                 </Link>
                 <Link href="/settings" className="rail-link-max flex items-center justify-between px-3 py-2 text-[#2c2119]">
                   <span className="flex items-center gap-2">
