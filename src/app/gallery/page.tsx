@@ -36,7 +36,7 @@ export default async function GalleryPage() {
           ) : (
             items.map((item) => (
               <div key={item.id} className="border border-[#26201a] rounded bg-[#fbf8f1] p-2 space-y-1.5">
-                <Image src={item.image_url} alt={item.caption || 'gallery'} width={600} height={176} className="w-full h-44 object-cover rounded border border-[#26201a]" />
+                <Image unoptimized src={item.image_url} alt={item.caption || 'gallery'} width={600} height={176} className="w-full h-44 object-cover rounded border border-[#26201a]" />
                 {item.caption && <p className="leading-snug">{item.caption}</p>}
                 <p className="text-[11px] text-[#5e5548]">
                   by {(item.profiles as { display_name?: string } | null)?.display_name || 'member'}
