@@ -25,7 +25,7 @@ const NAV_ITEMS = [
   { label: 'home', icon: '⌂', href: '/' },
   { label: 'gallery', icon: '❖', href: '/gallery' },
   { label: 'polls', icon: '✦', href: '/plans' },
-  { label: 'music', icon: '♫', href: '/media' },
+  { label: 'music', icon: '', href: '/media' },
   { label: 'members', icon: '♟', href: '/members' },
   { label: 'guestbook', icon: '✎', href: '/guestbook' },
   { label: 'settings', icon: '⚙', href: '/settings' },
@@ -86,10 +86,10 @@ export default function ClubShell({
           <div className="marquee-wrap crt-strip mt-3 overflow-hidden rounded border border-[#7d6549] bg-[#2c2119] py-1 text-[11px] text-[#f4ead2]">
             <div className="marquee-track gap-8 px-4" style={{ fontFamily: 'var(--font-mono)' }}>
               <span>✦ WELCOME TO THE CLUB // PRIVATE ARCHIVE ✦</span>
-              <span>♫ ROTATION: ARCTIC MONKEYS • LANA DEL REY • TV GIRL ♫</span>
+              <span> ROTATION: ARCTIC MONKEYS • LANA DEL REY • TV GIRL </span>
               <span>🗝 15-MEMBER CAP • NO ALGORITHMS • IST LIVE 🗝</span>
               <span>✦ WELCOME TO THE CLUB // PRIVATE ARCHIVE ✦</span>
-              <span>♫ ROTATION: ARCTIC MONKEYS • LANA DEL REY • TV GIRL ♫</span>
+              <span> ROTATION: ARCTIC MONKEYS • LANA DEL REY • TV GIRL </span>
               <span>🗝 15-MEMBER CAP • NO ALGORITHMS • IST LIVE 🗝</span>
             </div>
           </div>
