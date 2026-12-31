@@ -5,6 +5,7 @@ import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
 import { createPost, signOutAction } from '@/app/actions';
 import LiveShoutbox from '@/components/LiveShoutbox';
+import ClubShell from '@/components/ClubShell';
 
 function formatTime(iso?: string) {
   if (!iso) return '';
@@ -85,6 +86,36 @@ export default async function HomePage() {
           </aside>
 
           <main className="space-y-4 min-w-0">
+
+      <div className="mb-5 space-y-4">
+        <div className="card-lace tape-corners overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[#7d6549] bg-[#2c2119] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#f4ead2]">
+            <span>club_home.exe</span>
+            <span className="text-[#f26ca7]">● online</span>
+          </div>
+          <div className="crt-strip flex flex-wrap items-center justify-between gap-3 bg-[#1a1512] px-4 py-3 text-[#f4ead2]">
+            <div>
+              <p className="font-mono text-xs font-bold tracking-wider text-[#e6ecf5]">
+                ✦ WELCOME TO THE ARCHIVE ✦
+              </p>
+              <p className="mt-0.5 font-mono text-[10px] text-[#b8a99a]">
+                no algorithm • 15-member cap • pure scrapbook web
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="badge-88x31 bg-[#5c1922] text-[#f8f1df]">
+                <span>LIVE</span>
+                <span className="text-[#f3d299]">IST FEED</span>
+              </span>
+              <span className="badge-88x31 bg-[#2c2119] text-[#f4ead2]">
+                <span>V2.0</span>
+                <span className="text-[#4a8fe7]">Y2K MODE</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
             <section className="card-lace tape-corners">
               <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">share something with the club</div>
               <form action={createPost} className="p-4 space-y-2.5 text-xs">
