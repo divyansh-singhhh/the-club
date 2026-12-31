@@ -18,8 +18,7 @@ function formatTime(iso?: string) {
     month: 'short',
     day: 'numeric',
     hour: 'numeric',
-    minute: '2-digit',
-  });
+    minute: '2-digit', timeZone: "Asia/Kolkata" });
 }
 
 export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[] }) {
