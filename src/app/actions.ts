@@ -195,7 +195,6 @@ export async function signGuestbook(formData: FormData) {
 
   const supabase = await createClient();
   await supabase.from('guestbook_entries').insert({ author_id: user.id, message: message.slice(0, 500) });
-  revalidatePath('/guestbook');
 }
 
 export async function addGalleryItem(formData: FormData) {
