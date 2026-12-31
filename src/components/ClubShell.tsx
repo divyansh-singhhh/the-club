@@ -64,7 +64,7 @@ export default function ClubShell({
             className="mt-1.5 text-xs uppercase tracking-[0.2em] text-[#6b5847]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
-            {title} // welcome back, {memberLabel} • {String(safeCount).padStart(2, '0')} / 15 MEMBERS
+            {title} {'//'} welcome back, {memberLabel} • {String(safeCount).padStart(2, '0')} / 15 MEMBERS
           </p>
         </header>
 

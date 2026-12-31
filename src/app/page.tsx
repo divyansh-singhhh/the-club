@@ -135,7 +135,7 @@ export default async function HomePage() {
           </main>
 
           <aside className="space-y-4">
-            <LiveShoutbox initialShouts={(shouts ?? []) as any} />
+            <LiveShoutbox initialShouts={(shouts ?? []) as never} />
 
             <section className="retro-window">
               <div className="retro-titlebar">update log</div>

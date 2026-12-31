@@ -29,7 +29,11 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    setShouts(initialShouts);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) setShouts(initialShouts);
+    });
+    return () => { cancelled = true; };
   }, [initialShouts]);
 
   useEffect(() => {
@@ -122,13 +126,12 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
         )}
       </div>
       <form ref={formRef} action={handleAction} className="p-2.5 border-t border-[#4a453e] flex gap-1.5">
-        <input
+        <input className="!bg-white !text-[#2c2119] placeholder:!text-[#7a6855] !bg-white !text-[#2c2119] placeholder:!text-[#7a6855] flex-1 min-w-0 bg-[#1a1816] border border-[#4a453e] px-2.5 py-1.5 text-xs"
           type="text"
           name="message"
           maxLength={280}
           required
-          placeholder="say something..." className="!bg-white !text-[#2c2119] placeholder:!text-[#7a6855]" className="!bg-white !text-[#2c2119] placeholder:!text-[#7a6855]"
-          className="flex-1 min-w-0 bg-[#1a1816] border border-[#4a453e] px-2.5 py-1.5 text-xs"
+          placeholder="say something..."
         />
         <button type="submit" className="retro-btn text-xs font-bold px-3 py-1.5 shrink-0">send</button>
       </form>
