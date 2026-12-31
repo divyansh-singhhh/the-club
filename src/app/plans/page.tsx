@@ -4,6 +4,7 @@ import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
 import { createPlan } from '@/app/actions';
 import ClubShell from '@/components/ClubShell';
+import DeskCalendar from '@/components/DeskCalendar';
 
 export default async function PlansPage() {
   const { profile } = await requireApprovedMember();
@@ -18,6 +19,10 @@ export default async function PlansPage() {
 
   return (
     <ClubShell profile={profile} title="plans & polls" activePath="/plans" memberCount={memberCount}>
+      <div className="mb-5">
+        <DeskCalendar />
+      </div>
+
       <section className="retro-window">
         <div className="retro-titlebar">propose a plan</div>
         <form action={createPlan} className="p-4 space-y-2.5 text-xs">
