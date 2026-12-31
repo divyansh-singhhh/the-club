@@ -86,10 +86,7 @@ export default async function HomePage() {
           </aside>
 
           <main className="space-y-4 min-w-0">
-
-      </div>
-
-            <section className="card-lace">
+<section className="card-lace">
               <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">share something with the club</div>
               <form action={createPost} className="p-4 space-y-2.5 text-xs">
                 <textarea
