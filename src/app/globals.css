@@ -91,3 +91,16 @@
 .shoutbox-shell textarea::placeholder {
   color: #8c7b6a !important;
 }
+
+/* Force shoutbox composer input white regardless of parent wrapper */
+input[placeholder="say something..."],
+form:has(input[placeholder="say something..."]) input:not([type="hidden"]):not([type="submit"]),
+form:has(input[placeholder="say something..."]) textarea {
+  background-color: #ffffff !important;
+  color: #2c2119 !important;
+  border-color: #8c7355 !important;
+}
+
+input[placeholder="say something..."]::placeholder {
+  color: #7a6855 !important;
+}
