@@ -1,106 +1,161 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { signOutAction } from '@/app/actions';
+import LiveShoutbox from '@/components/LiveShoutbox';
 
-type ProfileLike = {
-  display_name: string;
-  username: string;
-  role: string;
+type ClubProfile = {
+  display_name?: string | null;
+  username?: string | null;
+  role?: string | null;
+  status?: string | null;
+} | null;
+
+type Shout = {
+  id: string;
+  content: string;
+  created_at: string;
+  author_id?: string | null;
+  profiles?: {
+    display_name?: string | null;
+    username?: string | null;
+  } | null;
 };
 
 const NAV_ITEMS = [
-  { href: '/', label: 'home', icon: '🏠' },
-  { href: '/gallery', label: 'gallery', icon: '🖼️' },
-  { href: '/plans', label: 'plans & polls', icon: '📅' },
-  { href: '/media', label: 'music & recs', icon: '🎵' },
-  { href: '/members', label: 'members', icon: '👥' },
-  { href: '/guestbook', label: 'guestbook', icon: '✍️' },
-  { href: '/settings', label: 'settings', icon: '⚙️' },
+  { label: 'home', href: '/' },
+  { label: 'gallery', href: '/gallery' },
+  { label: 'polls', href: '/plans' },
+  { label: 'music', href: '/media' },
+  { label: 'members', href: '/members' },
+  { label: 'guestbook', href: '/guestbook' },
+  { label: 'settings', href: '/settings' },
+  { label: 'admin', href: '/admin' },
 ];
 
 export default function ClubShell({
-  profile,
-  title,
-  activePath,
-  memberCount,
+  profile = null,
+  title = 'the-club',
+  activePath = '/',
+  memberCount = 0,
+  initialShouts = [],
   children,
 }: {
-  profile: ProfileLike;
-  title: string;
-  activePath: string;
+  profile?: ClubProfile;
+  title?: string;
+  activePath?: string;
   memberCount?: number | null;
-  children: React.ReactNode;
+  initialShouts?: Shout[];
+  children?: ReactNode;
 }) {
-  const slots = memberCount != null ? String(memberCount).padStart(2, '0') : null;
+  const safeCount = typeof memberCount === 'number' ? memberCount : 0;
+  const memberLabel = profile?.display_name || profile?.username || 'member';
 
   return (
-    <div className="min-h-screen py-0 lg:py-6 px-0 lg:px-6">
-      <div className="max-w-[1280px] mx-auto retro-window lace-edge">
-        <header className="border-b border-[#26201a] bg-[#d6cec0] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="font-gothic text-3xl sm:text-4xl leading-none">{title}</h1>
-            <p className="text-xs text-[#5e5548] mt-1">
-              logged in as <strong>{profile.display_name}</strong> (@{profile.username})
-            </p>
-          </div>
-          {slots && (
-            <div className="dark-widget px-3.5 py-1.5 rounded text-sm sm:text-base tracking-widest">
-              {slots} / 15 MEMBERS
-            </div>
-          )}
+    <div className="min-h-screen px-3 py-4 sm:px-6 sm:py-6">
+      <div className="mx-auto max-w-[1260px] space-y-5">
+        <header className="card-parchment relative overflow-hidden px-4 py-5 text-center sm:py-6">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-[#8c7355]/30" />
+          <h1
+            className="text-5xl tracking-wide text-[#2c2119] sm:text-6xl"
+            style={{ fontFamily: 'var(--font-gothic)' }}
+          >
+            THE CLUB
+          </h1>
+          <p
+            className="mt-1.5 text-xs uppercase tracking-[0.2em] text-[#6b5847]"
+            style={{ fontFamily: 'var(--font-mono)' }}
+          >
+            {title} // welcome back, {memberLabel} • {String(safeCount).padStart(2, '0')} / 15 MEMBERS
+          </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[210px_1fr] gap-4 p-3 sm:p-5 pb-24 lg:pb-5">
-          <aside className="space-y-3">
-            <div className="retro-window">
-              <div className="retro-titlebar">directory</div>
-              <nav className="p-2.5 flex flex-wrap lg:flex-col gap-1.5 text-xs">
+        <main className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <aside className="space-y-5 lg:col-span-3">
+            <section className="card-parchment p-4">
+              <h2
+                className="mb-3 border-b border-dashed border-[#8c7355]/60 pb-1.5 text-center text-2xl text-[#2c2119]"
+                style={{ fontFamily: 'var(--font-serif)' }}
+              >
+                Directory
+              </h2>
+              <nav className="grid grid-cols-2 gap-2 text-sm" style={{ fontFamily: 'var(--font-mono)' }}>
                 {NAV_ITEMS.map((item) => {
                   const isActive = activePath === item.href;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`retro-btn text-left px-2.5 py-1.5 ${
-                        isActive ? 'font-bold bg-[#e6dfd1] border-[#7a1212]' : ''
+                      className={`btn-vintage flex items-center justify-center rounded px-2 py-1.5 text-xs font-bold ${
+                        isActive ? 'ring-2 ring-[#5c1922]' : ''
                       }`}
                     >
-                      {item.icon} {item.label}
+                      {item.label}
                     </Link>
                   );
                 })}
-                {profile.role === 'admin' && (
-                  <Link
-                    href="/admin"
-                    className={`retro-btn text-left font-bold text-[#9a4a46] px-2.5 py-1.5 ${
-                      activePath === '/admin' ? 'bg-[#f4dedc] border-[#9a4a46]' : ''
-                    }`}
-                  >
-                    🔑 admin desk
-                  </Link>
-                )}
               </nav>
-            </div>
-            <form action={signOutAction}>
-              <button type="submit" className="retro-btn w-full text-xs py-1.5">
-                log out
-              </button>
-            </form>
+            </section>
+
+            <section className="card-parchment p-4">
+              <h3
+                className="mb-2 text-center text-xl text-[#2c2119]"
+                style={{ fontFamily: 'var(--font-serif)' }}
+              >
+                About the Club
+              </h3>
+              <p
+                className="text-xs leading-relaxed text-[#4a3b2e]"
+                style={{ fontFamily: 'var(--font-serif)' }}
+              >
+                A private, invite-only corner of the web for the circle. Drop thoughts, poems, updates, and shoutouts—no algorithms, no noise.
+              </p>
+            </section>
           </aside>
 
-          <main className="space-y-4 min-w-0">{children}</main>
-        </div>
+          <section className="space-y-5 lg:col-span-6">
+            <div className="space-y-4">
+              <div className="card-parchment px-4 py-2">
+                <h2
+                  className="text-2xl font-bold text-[#5c1922]"
+                  style={{ fontFamily: 'var(--font-serif)' }}
+                >
+                  {title}
+                </h2>
+              </div>
+              {children}
+            </div>
+          </section>
 
-        <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-[#d6cec0] border-t border-[#26201a] grid grid-cols-4 gap-1.5 p-2 z-40">
-          <Link href="/" className={`retro-btn text-center text-xs py-2 ${activePath === '/' ? 'font-bold' : ''}`}>home</Link>
-          <Link href="/gallery" className={`retro-btn text-center text-xs py-2 ${activePath === '/gallery' ? 'font-bold' : ''}`}>photos</Link>
-          <Link href="/plans" className={`retro-btn text-center text-xs py-2 ${activePath === '/plans' ? 'font-bold' : ''}`}>plans</Link>
-          <Link
-            href={profile.role === 'admin' ? '/admin' : '/settings'}
-            className={`retro-btn text-center text-xs py-2 ${activePath === '/admin' || activePath === '/settings' ? 'font-bold' : ''}`}
-          >
-            {profile.role === 'admin' ? 'admin' : 'shrine'}
-          </Link>
-        </nav>
+          <aside className="space-y-5 lg:col-span-3">
+            <div className="card-parchment overflow-hidden border-[#5c1922]">
+              <div className="header-crimson flex items-center justify-between px-3 py-2">
+                <span className="text-lg font-bold tracking-wide" style={{ fontFamily: 'var(--font-serif)' }}>
+                  Shoutbox // Live
+                </span>
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              </div>
+              <div className="p-2.5">
+                <LiveShoutbox initialShouts={initialShouts as never} />
+              </div>
+            </div>
+
+            <section className="card-graph p-4">
+              <h3
+                className="mb-2 border-b border-dashed border-[#8c7355]/60 pb-1 text-xl font-bold text-[#5c1922]"
+                style={{ fontFamily: 'var(--font-serif)' }}
+              >
+                Update Log
+              </h3>
+              <ul
+                className="space-y-1.5 text-xs text-[#3b2e23]"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                <li>• Vault initialized.</li>
+                <li>• Shoutbox live updates active.</li>
+                <li>• Scrapbook theme applied.</li>
+              </ul>
+            </section>
+          </aside>
+        </main>
       </div>
     </div>
   );

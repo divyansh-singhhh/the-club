@@ -1,123 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-sage: #9e9d8f;
+  --parchment: #f4ead2;
+  --parchment-dark: #e6d6b5;
+  --ink: #2c2119;
+  --ink-muted: #6b5847;
+  --crimson: #5c1922;
+  --crimson-dark: #3e0f15;
+  --gold-border: #8c7355;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.club-bg {
+  background-color: var(--bg-sage);
+  background-image:
+    radial-gradient(rgba(44, 33, 25, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 0);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Deep red typing text across all inputs & textareas */
-input,
-textarea,
-select {
-  color: #7a1212 !important;
-  caret-color: #7a1212 !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #8f6b6b;
-}
-
-.dark-widget input,
-.dark-widget textarea {
-  color: #e05a5a !important;
-  caret-color: #e05a5a !important;
-}
-
-/* --- Friendly UI Polish --- */
-.retro-window {
+.card-parchment {
+  background: linear-gradient(180deg, #f8f1df 0%, var(--parchment) 100%);
+  border: 2px solid var(--gold-border);
+  box-shadow:
+    inset 0 0 0 3px #efe2c4,
+    inset 0 0 0 4px rgba(140, 115, 85, 0.45),
+    0 6px 14px rgba(24, 18, 12, 0.22);
   border-radius: 6px;
-  box-shadow: 0 3px 0 rgba(38, 32, 26, 0.14), 0 8px 20px rgba(38, 32, 26, 0.06);
-  overflow: hidden;
 }
 
-.retro-titlebar {
-  letter-spacing: 0.04em;
-  padding: 0.45rem 0.75rem;
+.card-graph {
+  background-color: #f9f5e8;
+  background-image:
+    linear-gradient(rgba(140, 115, 85, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 115, 85, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 2px solid var(--gold-border);
+  box-shadow: 0 6px 14px rgba(24, 18, 12, 0.22);
+  border-radius: 6px;
 }
 
-.retro-btn {
-  border-radius: 4px;
-  transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.12s ease;
-  cursor: pointer;
+.header-crimson {
+  background: linear-gradient(180deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+  color: #f6eedc;
+  border-bottom: 2px solid #8c7355;
 }
 
-.retro-btn:hover {
+.btn-vintage {
+  background: linear-gradient(180deg, #f3e8ce 0%, #e1d0ab 100%);
+  border: 1.5px solid #7d6549;
+  color: var(--ink);
+  box-shadow: 0 2px 0 #7d6549;
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, box-shadow 120ms ease;
+}
+
+.btn-vintage:hover {
+  background: linear-gradient(180deg, #fbf4e2 0%, #ebdcb9 100%);
   transform: translateY(-1px);
-  box-shadow: 0 2px 0 rgba(38, 32, 26, 0.25);
+  box-shadow: 0 3px 0 #7d6549;
 }
 
-.retro-btn:active {
+.btn-vintage:active {
   transform: translateY(1px);
-  box-shadow: none;
+  box-shadow: 0 1px 0 #7d6549;
 }
 
-input,
-textarea,
-select {
-  border-radius: 4px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+.vintage-scroll::-webkit-scrollbar {
+  width: 6px;
 }
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-  border-color: #7a1212 !important;
-  box-shadow: 0 0 0 2px rgba(122, 18, 18, 0.15);
+.vintage-scroll::-webkit-scrollbar-track {
+  background: rgba(140, 115, 85, 0.15);
+  border-radius: 999px;
 }
-
-/* Global dark red readable text across the site */
-body,
-h1, h2, h3, h4, h5, h6,
-p, span, a, label, li, div,
-article, strong, em, small, code,
-.retro-window,
-.retro-btn,
-.retro-titlebar {
-  color: #5c0d0d !important;
-}
-
-/* Keep inputs/textareas slightly brighter deep red */
-input,
-textarea,
-select {
-  color: #7a1212 !important;
-  caret-color: #7a1212 !important;
-}
-
-/* Keep dark widgets (shoutbox & member counter) readable */
-.dark-widget,
-.dark-widget * {
-  color: #f2c9c9 !important;
-}
-
-.dark-widget input,
-.dark-widget textarea {
-  color: #e05a5a !important;
-  caret-color: #e05a5a !important;
-}
-
-.dark-widget .retro-btn {
-  color: #5c0d0d !important;
+.vintage-scroll::-webkit-scrollbar-thumb {
+  background: #8c7355;
+  border-radius: 999px;
 }
