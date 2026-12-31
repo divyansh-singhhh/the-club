@@ -342,3 +342,72 @@ input[placeholder="say something..."]::placeholder {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
+
+/* === MAXIMALIST_VAULT_LAYERS === */
+.vault-backdrop {
+  background-color: #0c101c;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(242, 108, 167, 0.22), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(74, 143, 231, 0.24), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(92, 25, 34, 0.35), transparent 52%),
+    linear-gradient(to right, rgba(230, 236, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 236, 245, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+.chrome-bevel {
+  border: 2px solid #2c2119;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(44, 33, 25, 0.28),
+    5px 5px 0 #120e0c,
+    8px 8px 0 rgba(74, 143, 231, 0.24);
+}
+
+.tape-strip {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #5c1922 0px,
+    #5c1922 10px,
+    #e6dcc6 10px,
+    #e6dcc6 20px,
+    #1a1512 20px,
+    #1a1512 30px,
+    #f26ca7 30px,
+    #f26ca7 34px
+  );
+  height: 10px;
+  border-bottom: 2px solid #2c2119;
+}
+
+.sticker-tag {
+  border: 2px solid #2c2119;
+  background: linear-gradient(135deg, #fffdf8 0%, #f26ca7 180%);
+  box-shadow: 2px 2px 0 #2c2119;
+}
+
+.feed-card-max {
+  border: 2px solid #2c2119;
+  background: linear-gradient(180deg, #fffdf8 0%, #f7f0e1 100%);
+  box-shadow:
+    4px 4px 0 #2c2119,
+    7px 7px 0 rgba(242, 108, 167, 0.22);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.feed-card-max:hover {
+  transform: translate(-1px, -1px);
+  box-shadow:
+    5px 5px 0 #2c2119,
+    9px 9px 0 rgba(74, 143, 231, 0.32);
+}
+
+.rail-link-max {
+  border: 2px solid #2c2119;
+  background: linear-gradient(180deg, #fbf7ed 0%, #e4d8c1 100%);
+  box-shadow: 2px 2px 0 #2c2119;
+  transition: transform 110ms ease, background 110ms ease;
+}
+.rail-link-max:hover {
+  transform: translate(2px, 0);
+  background: linear-gradient(90deg, #fffdf8 0%, #f8d8e6 100%);
+}
