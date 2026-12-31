@@ -35,6 +35,7 @@ type Member = {
 type Card = {
   num: string;
   name: string;
+  slug: string;
   omen: string;
   upright: string;
   reversed: string;
