@@ -5,6 +5,7 @@ import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
 import { createPost, signOutAction } from '@/app/actions';
 import LiveShoutbox from '@/components/LiveShoutbox';
+import WebDeckPlayer from '@/components/WebDeckPlayer';
 import ClubShell from '@/components/ClubShell';
 
 function formatTime(iso?: string) {
@@ -43,90 +44,163 @@ export default async function HomePage() {
   const slots = String(memberCount ?? 1).padStart(2, '0');
 
   return (
-    <div className="min-h-screen py-0 lg:py-6 px-0 lg:px-6">
-      <div className="max-w-[1280px] mx-auto card-lace lace-edge">
-        <header className="border-b border-[#26201a] bg-[#d6cec0] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="font-gothic text-3xl sm:text-4xl leading-none">the-club</h1>
-            <p className="text-xs text-[#5e5548] mt-1">
-              welcome back, <strong>{profile.display_name}</strong> (@{profile.username})
-            </p>
+    <div className="min-h-screen py-0 lg:py-8 px-0 lg:px-6">
+      <div className="max-w-[1260px] mx-auto card-lace lace-edge overflow-hidden shadow-[0_12px_40px_rgba(20,14,10,0.45)]">
+        {/* Vintage Header Banner */}
+        <header className="relative border-b-2 border-[#2c2119] bg-gradient-to-b from-[#e4dac5] to-[#d2c6b0] px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-sm border-2 border-[#2c2119] bg-[#5c1922] text-[#f4ead2] font-gothic text-2xl shadow-[2px_2px_0_#2c2119]">
+              tc
+            </div>
+            <div>
+              <h1 className="font-gothic text-4xl sm:text-5xl leading-none tracking-wide text-[#2c2119]">
+                the-club
+              </h1>
+              <p className="mt-1.5 text-xs text-[#57493c] font-mono">
+                welcome back, <strong className="text-[#2c2119]">{profile.display_name}</strong>{' '}
+                <span className="opacity-75">@{profile.username}</span>
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-2.5">
-            <div className="dark-widget px-3.5 py-1.5 rounded text-sm sm:text-base tracking-widest">
+
+          <div className="flex items-center gap-3">
+            <div className="border border-[#2c2119] bg-[#1a1512] text-[#f4ead2] px-3.5 py-1.5 rounded-sm font-mono text-xs tracking-widest shadow-[2px_2px_0_#2c2119]">
+              <span className="text-[#f26ca7] mr-1.5">●</span>
               {slots} / 15 MEMBERS
             </div>
           </div>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[210px_1fr_300px] gap-4 p-3 sm:p-5 pb-24 lg:pb-5">
-          <aside className="space-y-3">
-            <div className="card-lace">
-              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">directory</div>
+        {/* Main 3-Column Scrapbook Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-[235px_1fr_300px] gap-5 p-4 sm:p-6 pb-24 lg:pb-6">
+          {/* Left Rail: Directory + WebDeck */}
+          <aside className="space-y-4">
+            <div className="card-lace shadow-[3px_3px_0_rgba(44,33,25,0.18)]">
+              <div className="header-crimson px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest font-mono">
+                directory
+              </div>
               <nav className="p-2.5 flex flex-wrap lg:flex-col gap-1.5 text-xs">
-                <Link href="/" className="retro-btn text-left font-bold bg-[#e6dfd1] border-[#7a1212] px-2.5 py-1.5">
-                  🏠 home
+                <Link
+                  href="/"
+                  className="flex items-center gap-2 rounded-sm border border-[#5c1922] bg-[#5c1922] text-[#f4ead2] px-3 py-1.5 font-bold shadow-[1px_1px_0_#2c2119]"
+                >
+                  <span>🏠</span> home
                 </Link>
-                <Link href="/gallery" className="retro-btn text-left px-2.5 py-1.5">🖼️ gallery</Link>
-                <Link href="/plans" className="retro-btn text-left px-2.5 py-1.5">📅 plans & polls</Link>
-                <Link href="/media" className="retro-btn text-left px-2.5 py-1.5">🎵 music & recs</Link>
-                <Link href="/members" className="retro-btn text-left px-2.5 py-1.5">👥 members</Link>
-                <Link href="/guestbook" className="retro-btn text-left px-2.5 py-1.5">✍️ guestbook</Link>
-                <Link href="/settings" className="retro-btn text-left px-2.5 py-1.5">⚙️ settings</Link>
+                <Link href="/gallery" className="retro-btn flex items-center gap-2 text-left px-3 py-1.5 hover:translate-x-0.5 transition-transform">
+                  <span>🖼️</span> gallery
+                </Link>
+                <Link href="/plans" className="retro-btn flex items-center gap-2 text-left px-3 py-1.5 hover:translate-x-0.5 transition-transform">
+                  <span>📅</span> plans &amp; polls
+                </Link>
+                <Link href="/media" className="retro-btn flex items-center gap-2 text-left px-3 py-1.5 hover:translate-x-0.5 transition-transform">
+                  <span>🎵</span> music &amp; recs
+                </Link>
+                <Link href="/members" className="retro-btn flex items-center gap-2 text-left px-3 py-1.5 hover:translate-x-0.5 transition-transform">
+                  <span>👥</span> members
+                </Link>
+                <Link href="/guestbook" className="retro-btn flex items-center gap-2 text-left px-3 py-1.5 hover:translate-x-0.5 transition-transform">
+                  <span>✍️</span> guestbook
+                </Link>
+                <Link href="/settings" className="retro-btn flex items-center gap-2 text-left px-3 py-1.5 hover:translate-x-0.5 transition-transform">
+                  <span>⚙️</span> settings
+                </Link>
                 {profile.role === 'admin' && (
-                  <Link href="/admin" className="retro-btn text-left font-bold text-[#9a4a46] px-2.5 py-1.5">
-                    🔑 admin desk
+                  <Link
+                    href="/admin"
+                    className="retro-btn flex items-center gap-2 text-left font-bold text-[#7a1212] px-3 py-1.5 hover:translate-x-0.5 transition-transform"
+                  >
+                    <span>🔑</span> admin desk
                   </Link>
                 )}
               </nav>
             </div>
+
+            <WebDeckPlayer />
+
             <form action={signOutAction}>
-              <button type="submit" className="btn-vintage rounded px-3.5 py-1.5 text-xs font-bold retro-btn w-full text-xs py-1.5">log out</button>
+              <button
+                type="submit"
+                className="retro-btn w-full py-2 text-xs font-mono uppercase tracking-wider text-[#5c1922] hover:bg-[#5c1922] hover:text-[#f4ead2] transition-colors"
+              >
+                log out
+              </button>
             </form>
           </aside>
 
-          <main className="space-y-4 min-w-0">
-<section className="card-lace">
-              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">share something with the club</div>
-              <form action={createPost} className="p-4 space-y-2.5 text-xs">
+          {/* Center Column: Composer + Activity Feed */}
+          <main className="space-y-5 min-w-0">
+            <section className="card-lace shadow-[3px_3px_0_rgba(44,33,25,0.18)]">
+              <div className="header-crimson px-4 py-1.5 text-xs font-bold uppercase tracking-widest font-mono flex items-center justify-between">
+                <span>share a note</span>
+                <span className="opacity-70">members only</span>
+              </div>
+              <form action={createPost} className="p-4 space-y-3 bg-[#f6f1e6]">
                 <textarea
                   name="content"
                   rows={3}
                   required
                   maxLength={1000}
-                  placeholder="What's on your mind? Drop an update, thought, or poem..."
-                  className="bg-[#fffdf7] text-[#2c2119] border border-[#8c7355] rounded focus:border-[#5c1922] focus:outline-none w-full border border-[#26201a] bg-[#fbf8f1] p-2.5 text-sm leading-relaxed"
+                  placeholder="Write an update, thought, or poem for the wall..."
+                  className="w-full rounded-sm border border-[#8c7355] bg-[#fffdf8] p-3 text-sm text-[#2c2119] leading-relaxed placeholder:text-[#8c7e6f] focus:border-[#5c1922] focus:outline-none shadow-inner"
                 />
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-[#5e5548]">visible to approved members only</span>
-                  <button type="submit" className="btn-vintage rounded px-3.5 py-1.5 text-xs font-bold retro-btn font-bold px-4 py-1.5 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono text-[#6e6152]">
+                    {profile.display_name} • posting to wall
+                  </span>
+                  <button
+                    type="submit"
+                    className="rounded-sm border border-[#2c2119] bg-[#5c1922] px-4 py-1.5 text-xs font-bold font-mono uppercase tracking-wider text-[#f4ead2] shadow-[2px_2px_0_#2c2119] hover:bg-[#75222d] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all"
+                  >
                     post update
                   </button>
                 </div>
               </form>
             </section>
 
-            <section className="card-lace">
-              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">activity feed</div>
-              <div className="p-4 space-y-3 text-sm">
+            <section className="card-lace shadow-[3px_3px_0_rgba(44,33,25,0.18)]">
+              <div className="header-crimson px-4 py-1.5 text-xs font-bold uppercase tracking-widest font-mono flex items-center justify-between">
+                <span>activity feed</span>
+                <span className="opacity-75">{posts?.length ?? 0} notes</span>
+              </div>
+              <div className="p-4 space-y-3.5 bg-[#efe7d6]">
                 {!posts?.length ? (
-                  <div className="text-center py-6 text-xs text-[#5e5548] space-y-1">
-                    <p className="font-bold">it&apos;s quiet in here...</p>
-                    <p>write the first post above to kick things off.</p>
+                  <div className="border border-dashed border-[#8c7355] bg-[#fbf8f1] py-10 px-4 text-center space-y-1.5">
+                    <p className="font-gothic text-2xl text-[#2c2119]">it&apos;s quiet in here...</p>
+                    <p className="text-xs font-mono text-[#6e6152]">
+                      drop the first note above to wake up the wall.
+                    </p>
                   </div>
                 ) : (
                   posts.map((p) => {
                     const author = p.profiles as { display_name?: string; username?: string } | null;
+                    const name = author?.display_name || 'member';
+                    const initial = name.charAt(0).toUpperCase();
                     return (
-                      <article key={p.id} className="border border-[#26201a] rounded bg-[#fbf8f1] p-3.5 space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-xs text-[#5e5548]">
-                          <span>
-                            <strong className="text-[#26201a]">{author?.display_name || 'member'}</strong>
-                            {author?.username ? ` @${author.username}` : ''}
+                      <article
+                        key={p.id}
+                        className="border border-[#2c2119] bg-[#fffdf8] p-4 space-y-2.5 shadow-[2px_2px_0_rgba(44,33,25,0.16)]"
+                      >
+                        <div className="flex items-center justify-between gap-2 border-b border-dotted border-[#c9bba5] pb-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-[#2c2119] bg-[#e6dfd1] font-mono text-xs font-bold text-[#5c1922]">
+                              {initial}
+                            </div>
+                            <div className="min-w-0 truncate text-xs">
+                              <strong className="text-[#2c2119]">{name}</strong>
+                              {author?.username && (
+                                <span className="ml-1.5 font-mono text-[11px] text-[#7a6d5d]">
+                                  @{author.username}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <span className="shrink-0 font-mono text-[10px] text-[#7a6d5d]">
+                            {formatTime(p.created_at)}
                           </span>
-                          <span className="text-[11px]">{formatTime(p.created_at)}</span>
                         </div>
-                        <p className="whitespace-pre-wrap text-[#26201a] leading-relaxed">{p.content}</p>
+                        <p className="whitespace-pre-wrap text-sm text-[#2c2119] leading-relaxed">
+                          {p.content}
+                        </p>
                       </article>
                     );
                   })
@@ -135,24 +209,39 @@ export default async function HomePage() {
             </section>
           </main>
 
+          {/* Right Rail: Shoutbox + Update Log */}
           <aside className="space-y-4">
-            <LiveShoutbox initialShouts={(shouts ?? []) as never} />
+            <div className="shadow-[3px_3px_0_rgba(44,33,25,0.18)]">
+              <LiveShoutbox initialShouts={(shouts ?? []) as never} />
+            </div>
 
-            <section className="card-lace">
-              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">update log</div>
-              <div className="card-graph p-3.5 text-xs space-y-1.5 min-h-28">
+            <section className="card-lace shadow-[3px_3px_0_rgba(44,33,25,0.18)]">
+              <div className="header-crimson px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest font-mono">
+                update log
+              </div>
+              <div className="card-graph p-3.5 font-mono text-[11px] space-y-2 min-h-32 text-[#2c2119]">
                 {!updates?.length ? (
                   <p className="text-[#5e5548]">01. Vault initialized.</p>
                 ) : (
-                  updates.map((u) => <p key={u.id}>• {u.entry}</p>)
+                  updates.map((u, i) => (
+                    <p key={u.id} className="leading-snug">
+                      <span className="text-[#5c1922] font-bold mr-1.5">
+                        {String(i + 1).padStart(2, '0')}.
+                      </span>
+                      {u.entry}
+                    </p>
+                  ))
                 )}
               </div>
             </section>
           </aside>
         </div>
 
-        <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-[#d6cec0] border-t border-[#26201a] grid grid-cols-4 gap-1.5 p-2 z-40">
-          <Link href="/" className="retro-btn text-center text-xs py-2 font-bold">home</Link>
+        {/* Mobile Bottom Nav */}
+        <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-[#d6cec0] border-t-2 border-[#2c2119] grid grid-cols-4 gap-1.5 p-2 z-40">
+          <Link href="/" className="border border-[#5c1922] bg-[#5c1922] text-[#f4ead2] text-center text-xs py-2 font-bold rounded-sm">
+            home
+          </Link>
           <Link href="/gallery" className="retro-btn text-center text-xs py-2">photos</Link>
           <Link href="/plans" className="retro-btn text-center text-xs py-2">plans</Link>
           <Link href={profile.role === 'admin' ? '/admin' : '/settings'} className="retro-btn text-center text-xs py-2">
