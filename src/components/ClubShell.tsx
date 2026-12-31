@@ -81,6 +81,17 @@ export default function ClubShell({
           >
             {title} {'//'} welcome back, {memberLabel} • {String(safeCount).padStart(2, '0')} / 15 MEMBERS
           </p>
+
+          <div className="marquee-wrap crt-strip mt-3 overflow-hidden rounded border border-[#7d6549] bg-[#2c2119] py-1 text-[11px] text-[#f4ead2]">
+            <div className="marquee-track gap-8 px-4" style={{ fontFamily: 'var(--font-mono)' }}>
+              <span>✦ WELCOME TO THE CLUB // PRIVATE ARCHIVE ✦</span>
+              <span>♫ NOW SPINNING: TV GIRL — LOVERS ROCK ♫</span>
+              <span>🗝 15-MEMBER CAP • NO ALGORITHMS • IST LIVE 🗝</span>
+              <span>✦ WELCOME TO THE CLUB // PRIVATE ARCHIVE ✦</span>
+              <span>♫ NOW SPINNING: TV GIRL — LOVERS ROCK ♫</span>
+              <span>🗝 15-MEMBER CAP • NO ALGORITHMS • IST LIVE 🗝</span>
+            </div>
+          </div>
         </header>
 
         {/* 3-COLUMN SCRAPBOOK LAYOUT */}
@@ -132,6 +143,33 @@ export default function ClubShell({
               >
                 Chikna Chamela
               </p>
+            </section>
+
+            {/* Y2K WebDeck Mini-Player */}
+            <section className="card-lace crt-strip overflow-hidden border-[#2c2119] bg-[#1a1512]">
+              <div className="flex items-center justify-between border-b border-[#7d6549] bg-[#2c2119] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#f4ead2]" style={{ fontFamily: 'var(--font-mono)' }}>
+                <span>webdeck.exe</span>
+                <span className="text-[#f26ca7]">● rec</span>
+              </div>
+              <div className="flex items-center justify-between gap-3 bg-[#13100e] px-3 py-2.5 text-[#f4ead2]">
+                <div className="min-w-0">
+                  <p className="truncate font-mono text-[11px] font-bold text-[#e6ecf5]">Lovers Rock</p>
+                  <p className="truncate font-mono text-[10px] text-[#b8a99a]">TV Girl</p>
+                </div>
+                <div className="flex h-6 items-end gap-0.5" aria-hidden="true">
+                  <span className="eq-bar" />
+                  <span className="eq-bar" />
+                  <span className="eq-bar" />
+                  <span className="eq-bar" />
+                  <span className="eq-bar" />
+                </div>
+              </div>
+              <div className="flex items-center justify-between bg-[#2c2119] px-3 py-1.5 font-mono text-[10px] text-[#e8dcc2]">
+                <span>00:42 / 03:33</span>
+                <Link href="/media" className="underline decoration-dotted hover:text-[#f26ca7]">
+                  open deck →
+                </Link>
+              </div>
             </section>
 
             {/* 88x31 Y2K / Neocities Stamp Rack */}
