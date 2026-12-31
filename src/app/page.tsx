@@ -3,7 +3,8 @@ export const instant = false;
 import Link from 'next/link';
 import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
-import { createPost, sendShout, signOutAction } from '@/app/actions';
+import { createPost, signOutAction } from '@/app/actions';
+import LiveShoutbox from '@/components/LiveShoutbox';
 
 function formatTime(iso?: string) {
   if (!iso) return '';
@@ -26,7 +27,11 @@ export default async function HomePage() {
       .select('id, message, created_at, profiles(display_name, username)')
       .order('created_at', { ascending: false })
       .limit(25),
-    supabase.from('update_logs').select('id, entry, created_at').order('created_at', { ascending: false }).limit(8),
+    supabase
+      .from('update_logs')
+      .select('id, entry, created_at')
+      .order('created_at', { ascending: false })
+      .limit(8),
     supabase
       .from('posts')
       .select('id, content, created_at, profiles(display_name, username)')
@@ -58,7 +63,9 @@ export default async function HomePage() {
             <div className="retro-window">
               <div className="retro-titlebar">directory</div>
               <nav className="p-2.5 flex flex-wrap lg:flex-col gap-1.5 text-xs">
-                <Link href="/" className="retro-btn text-left font-bold px-2.5 py-1.5">🏠 home</Link>
+                <Link href="/" className="retro-btn text-left font-bold bg-[#e6dfd1] border-[#7a1212] px-2.5 py-1.5">
+                  🏠 home
+                </Link>
                 <Link href="/gallery" className="retro-btn text-left px-2.5 py-1.5">🖼️ gallery</Link>
                 <Link href="/plans" className="retro-btn text-left px-2.5 py-1.5">📅 plans & polls</Link>
                 <Link href="/media" className="retro-btn text-left px-2.5 py-1.5">🎵 music & recs</Link>
@@ -77,7 +84,7 @@ export default async function HomePage() {
             </form>
           </aside>
 
-          <main className="space-y-4">
+          <main className="space-y-4 min-w-0">
             <section className="retro-window">
               <div className="retro-titlebar">share something with the club</div>
               <form action={createPost} className="p-4 space-y-2.5 text-xs">
@@ -128,41 +135,7 @@ export default async function HomePage() {
           </main>
 
           <aside className="space-y-4">
-            <section className="dark-widget rounded overflow-hidden">
-              <div className="px-3.5 py-2 border-b border-[#4a453e] text-xs uppercase tracking-wider flex items-center justify-between">
-                <span>shoutbox // live</span>
-                <span className="text-[10px] text-[#9e9689]">{shouts?.length ?? 0}</span>
-              </div>
-              <div className="p-3.5 space-y-2.5 max-h-72 overflow-y-auto text-xs">
-                {!shouts?.length ? (
-                  <p className="text-[#9e9689]">no shouts yet — say hi!</p>
-                ) : (
-                  shouts.map((s) => {
-                    const author = s.profiles as { display_name?: string } | null;
-                    return (
-                      <div key={s.id} className="border-b border-[#2e2b28] pb-2 space-y-0.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[#ebd996] font-bold">{author?.display_name || 'member'}</span>
-                          <span className="text-[10px] text-[#8f877b]">{formatTime(s.created_at)}</span>
-                        </div>
-                        <p className="leading-snug">{s.message}</p>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-              <form action={sendShout} className="p-2.5 border-t border-[#4a453e] flex gap-1.5">
-                <input
-                  type="text"
-                  name="message"
-                  maxLength={280}
-                  required
-                  placeholder="say something..."
-                  className="flex-1 min-w-0 bg-[#1a1816] border border-[#4a453e] px-2.5 py-1.5 text-xs"
-                />
-                <button type="submit" className="retro-btn text-xs font-bold px-3 py-1.5 shrink-0">send</button>
-              </form>
-            </section>
+            <LiveShoutbox initialShouts={(shouts ?? []) as any} />
 
             <section className="retro-window">
               <div className="retro-titlebar">update log</div>
