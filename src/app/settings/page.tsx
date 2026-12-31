@@ -2,7 +2,7 @@ export const instant = false;
 
 import { requireApprovedMember } from '@/lib/auth-guard';
 import { createClient } from '@/lib/supabase/server';
-import { updateProfile } from '@/app/actions';
+import {updateProfile, updateAvatar} from '@/app/actions';
 import ClubShell from '@/components/ClubShell';
 
 export default async function SettingsPage() {

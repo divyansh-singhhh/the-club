@@ -26,7 +26,7 @@ export default async function HomePage() {
     supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('status', 'approved'),
     supabase
       .from('shouts')
-      .select('id, message, created_at, profiles(display_name, username)')
+      .select('id, message, created_at, profiles ( display_name, username, avatar_url )')
       .order('created_at', { ascending: false })
       .limit(25),
     supabase
@@ -36,7 +36,7 @@ export default async function HomePage() {
       .limit(8),
     supabase
       .from('posts')
-      .select('id, content, created_at, profiles(display_name, username)')
+      .select('id, content, created_at, profiles ( display_name, username, avatar_url )')
       .order('created_at', { ascending: false })
       .limit(25),
   ]);
@@ -172,7 +172,7 @@ export default async function HomePage() {
                   </div>
                 ) : (
                   posts.map((p) => {
-                    const author = p.profiles as { display_name?: string; username?: string } | null;
+                    const author = p.profiles as { display_name?: string; username?: string; avatar_url?: string | null } | null;
                     const name = author?.display_name || 'member';
                     const initial = name.charAt(0).toUpperCase();
                     return (
@@ -182,9 +182,7 @@ export default async function HomePage() {
                       >
                         <div className="flex items-center justify-between gap-2 border-b border-dotted border-[#c9bba5] pb-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-[#2c2119] bg-[#e6dfd1] font-mono text-xs font-bold text-[#5c1922]">
-                              {initial}
-                            </div>
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#2c2119] bg-[#e6dfd1] font-mono text-xs font-bold text-[#5c1922]">{author?.avatar_url ? <img src={author.avatar_url} alt={name} className="h-full w-full object-cover" /> : initial}</div>
                             <div className="min-w-0 truncate text-xs">
                               <strong className="text-[#2c2119]">{name}</strong>
                               {author?.username && (

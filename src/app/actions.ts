@@ -221,3 +221,39 @@ export async function updateProfile(formData: FormData) {
   revalidatePath('/members');
   revalidatePath('/');
 }
+
+export async function updateAvatar(formData: FormData) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not signed in');
+
+  const file = formData.get('avatar') as File | null;
+  if (!file || file.size === 0) throw new Error('No file selected');
+  if (file.size > 2 * 1024 * 1024) throw new Error('Max file size is 2MB');
+
+  const ext = file.name.split('.').pop()?.toLowerCase() || 'png';
+  const filePath = `${user.id}/avatar.${ext}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from('avatars')
+    .upload(filePath, file, { upsert: true, contentType: file.type });
+  if (uploadError) throw uploadError;
+
+  const { data: urlData } = supabase.storage
+    .from('avatars')
+    .getPublicUrl(filePath);
+
+  const avatarUrl = `${urlData.publicUrl}?t=${Date.now()}`;
+
+  const { error: updateError } = await supabase
+    .from('profiles')
+    .update({ avatar_url: avatarUrl })
+    .eq('id', user.id);
+  if (updateError) throw updateError;
+
+  revalidatePath('/');
+  revalidatePath('/settings');
+  revalidatePath('/members');
+}
