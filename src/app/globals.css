@@ -411,3 +411,11 @@ input[placeholder="say something..."]::placeholder {
   transform: translate(2px, 0);
   background: linear-gradient(90deg, #fffdf8 0%, #f8d8e6 100%);
 }
+
+/* === INSTANT_CLICK_FEEDBACK === */
+.rail-link-max:active,
+.retro-btn:active,
+button:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 0 0 0 #2c2119 !important;
+}
