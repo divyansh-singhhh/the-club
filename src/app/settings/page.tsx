@@ -29,6 +29,43 @@ export default async function SettingsPage() {
           <button type="submit" className="retro-btn font-bold px-4 py-1.5">save shrine</button>
         </form>
       </section>
+
+      <section className="card-lace shadow-[3px_3px_0_rgba(44,33,25,0.18)] mt-4">
+        <div className="header-crimson px-4 py-1.5 text-xs font-bold uppercase tracking-widest font-mono">
+          profile picture
+        </div>
+        <form action={updateAvatar} className="p-4 flex flex-wrap items-center gap-4 bg-[#f6f1e6]">
+          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-sm border-2 border-[#2c2119] bg-[#e6dfd1] flex items-center justify-center font-mono text-xl font-bold text-[#5c1922]">
+            {(profile as { avatar_url?: string | null }).avatar_url ? (
+              <img
+                src={(profile as { avatar_url?: string | null }).avatar_url!}
+                alt={profile.display_name}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              profile.display_name.charAt(0).toUpperCase()
+            )}
+          </div>
+          <div className="space-y-2 min-w-0 flex-1">
+            <input
+              type="file"
+              name="avatar"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              required
+              className="block w-full text-xs font-mono text-[#2c2119] file:mr-3 file:rounded-sm file:border file:border-[#2c2119] file:bg-[#fffdf8] file:px-3 file:py-1 file:text-xs file:font-bold file:cursor-pointer"
+            />
+            <p className="text-[11px] font-mono text-[#6e6152]">
+              png, jpg, webp, or gif — max 2MB
+            </p>
+          </div>
+          <button
+            type="submit"
+            className="rounded-sm border border-[#2c2119] bg-[#5c1922] px-4 py-1.5 text-xs font-bold font-mono uppercase tracking-wider text-[#f4ead2] shadow-[2px_2px_0_#2c2119] hover:bg-[#75222d]"
+          >
+            upload pfp
+          </button>
+        </form>
+      </section>
     </ClubShell>
   );
 }
