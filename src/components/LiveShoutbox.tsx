@@ -127,7 +127,7 @@ export default function LiveShoutbox({ initialShouts }: { initialShouts: Shout[]
           name="message"
           maxLength={280}
           required
-          placeholder="say something..." className="!bg-white !text-[#2c2119] placeholder:!text-[#7a6855]"
+          placeholder="say something..." className="!bg-white !text-[#2c2119] placeholder:!text-[#7a6855]" className="!bg-white !text-[#2c2119] placeholder:!text-[#7a6855]"
           className="flex-1 min-w-0 bg-[#1a1816] border border-[#4a453e] px-2.5 py-1.5 text-xs"
         />
         <button type="submit" className="retro-btn text-xs font-bold px-3 py-1.5 shrink-0">send</button>
