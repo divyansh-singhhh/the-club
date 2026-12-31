@@ -130,7 +130,7 @@ export default function ClubShell({
                 className="text-xs leading-relaxed text-[#4a3b2e]"
                 style={{ fontFamily: 'var(--font-serif)' }}
               >
-                A private, invite-only corner of the web for the circle. Drop thoughts, poems, updates, and shoutouts—no algorithms, no noise.
+                Chikna Chamela
               </p>
             </section>
 
