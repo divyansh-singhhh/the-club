@@ -7,7 +7,6 @@ import { createClient } from '@/lib/supabase/server';
 import { createPost, signOutAction } from '@/app/actions';
 import LiveShoutbox from '@/components/LiveShoutbox';
 import WebDeckPlayer from '@/components/WebDeckPlayer';
-import ClubShell from '@/components/ClubShell';
 
 function formatTime(iso?: string) {
   if (!iso) return '';
@@ -93,7 +92,7 @@ export default async function HomePage() {
 
           <div className="relative flex items-center gap-3">
             <div className="border-2 border-[#2c2119] bg-[#1a1512] text-[#f4ead2] px-4 py-2 font-mono text-xs tracking-widest shadow-[4px_4px_0_#5c1922] flex items-center gap-2">
-              <ClubIcon name="users" className="h-3.5 w-3.5 text-[#4a8fe7]" />
+              <ClubIcon name="members" className="h-3.5 w-3.5 text-[#4a8fe7]" />
               <span>{slots} / 15 MEMBERS</span>
             </div>
           </div>
