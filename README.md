@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# the-club
 
-## Getting Started
+A private, invite-only social platform capped at **15 members**, built with a retro parchment/scrapbook aesthetic and 3D beveled UI elements.
 
-First, run the development server:
+> **Status:** Actively in development. Features, layouts, and realtime handlers are still being iterated on.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+* **Invite-Only Gatekeeping:** Token-based signups (`/join/[token]`) with admin approval routing (`/pending` → `/admin`). Hard-capped at 15 approved members.
+* **Activity Feed & Home Dashboard (`/`):** Member posts, update log, live member counter (`XX / 15`), and shared `ClubShell` navigation with mobile bottom bar.
+* **Live Shoutbox:** Powered by Supabase Realtime (`postgres_changes`) for instant messaging without page refreshes *(currently tuning payload parsing and optimistic updates)*.
+* **Core Sections:**
+  * `/gallery` — Photo wall and media sharing
+  * `/plans` — Group plans and polls
+  * `/media` — Music and recommendation shelf
+  * `/members` & `/members/[username]` — Member directory and profiles
+  * `/guestbook` — Retro guestbook entries
+  * `/settings` — Personal profile settings
+  * `/admin` — Invite generation and member status approval/rejection
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+* **Framework:** Next.js 16 (App Router, Turbopack, TypeScript)
+* **Styling:** Tailwind CSS (custom retro parchment windows, beveled buttons, dark-widget panels, deep red text palette)
+* **Backend & Database:** Supabase (PostgreSQL, Row-Level Security, Auth, Realtime, Storage)
+* **Hosting:** Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Database Schema
 
-## Deploy on Vercel
+Configured in Supabase PostgreSQL with explicit `GRANT` privileges, RLS policies, and Realtime enabled on `shouts`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* `profiles` — Member identities, roles, and approval status
+* `invites` — Single-use / token-based invite links
+* `shouts` — Realtime shoutbox messages
+* `posts` — Main activity feed entries
+* `update_logs` — Site changelog/announcements
+* `plans` — Group plans and polls
+* `media_items` — Music & recommendation shelf
+* `guestbook_entries` — Guestbook messages
+* `gallery_items` — Shared photos
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Local Setup
+
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone [https://github.com/divyansh-singhhh/the-club.git](https://github.com/divyansh-singhhh/the-club.git)
+   cd the-club
+   npm install
