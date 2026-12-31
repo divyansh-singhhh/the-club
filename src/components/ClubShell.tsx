@@ -133,7 +133,7 @@ export default function ClubShell({
                 </span>
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
               </div>
-              <div className="p-2.5">
+              <div className="p-2.5 shoutbox-shell">
                 <LiveShoutbox initialShouts={initialShouts as never} />
               </div>
             </div>
