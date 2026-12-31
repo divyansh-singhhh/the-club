@@ -1,7 +1,29 @@
 'use client';
 
 import { useState } from 'react';
-import { Sparkles, RotateCcw, Send, User, Users } from 'lucide-react';
+import {
+  Sparkles,
+  RotateCcw,
+  Send,
+  User,
+  Users,
+  Eye,
+  Skull,
+  Moon,
+  Sun,
+  Flame,
+  Crown,
+  KeyRound,
+  Hourglass,
+  Compass,
+  Ghost,
+  HeartCrack,
+  Zap,
+  Star,
+  Globe,
+  Orbit,
+  Wand2,
+} from 'lucide-react';
 import { sendShout } from '@/app/actions';
 
 type Member = {
@@ -13,8 +35,10 @@ type Member = {
 type Card = {
   num: string;
   name: string;
+  omen: string;
   upright: string;
   reversed: string;
+  icon: 'compass' | 'wand' | 'eye' | 'crown' | 'heart' | 'flame' | 'ghost' | 'orbit' | 'hourglass' | 'skull' | 'moon' | 'zap' | 'star' | 'sun' | 'globe' | 'key';
 };
 
 type DrawnCard = Card & {
@@ -24,104 +48,158 @@ type DrawnCard = Card & {
 
 const DECK: Card[] = [
   {
-    num: '00',
+    num: '0',
     name: 'THE FOOL',
+    omen: 'cliffside & blindfold',
+    icon: 'compass',
     upright: 'Zero plan, maximum confidence. Honestly it might actually work out.',
     reversed: 'You are about to do something mildly dumb just for the plot.',
   },
   {
-    num: '01',
+    num: 'I',
     name: 'THE MAGICIAN',
+    omen: 'iron key & wax seal',
+    icon: 'wand',
     upright: 'You have the tools. Stop stalling and ship the thing already.',
     reversed: 'Suspicious amount of energy spent doing everything except the task.',
   },
   {
-    num: '02',
-    name: 'THE HIGH PRIESTESS',
+    num: 'II',
+    name: 'HIGH PRIESTESS',
+    omen: 'veiled mirror',
+    icon: 'eye',
     upright: 'Trust the gut feeling. Something is definitely going on behind the curtain.',
     reversed: 'You know the answer, you just do not want to admit it out loud.',
   },
   {
-    num: '04',
+    num: 'IV',
     name: 'THE EMPEROR',
+    omen: 'stone throne',
+    icon: 'crown',
     upright: 'Locked in. Discipline actually pays off this week.',
     reversed: 'Control-freak energy detected. Let one thing slide.',
   },
   {
-    num: '06',
+    num: 'VI',
     name: 'THE LOVERS',
+    omen: 'twin daggers',
+    icon: 'heart',
     upright: 'Big choice coming up. Pick the option that will not annoy you tomorrow.',
     reversed: 'Mixed signals everywhere. Do not text back at 2 AM.',
   },
   {
-    num: '08',
+    num: 'VIII',
     name: 'STRENGTH',
+    omen: 'tamed embers',
+    icon: 'flame',
     upright: 'Quiet menace energy. You are handling chaos better than you think.',
     reversed: 'Running on fumes and caffeine. Go drink water.',
   },
   {
-    num: '09',
+    num: 'IX',
     name: 'THE HERMIT',
+    omen: 'dim lantern',
+    icon: 'ghost',
     upright: 'Ghost mode activated. Solitude is fixing your brain right now.',
     reversed: 'You have been in the cave too long. Answer a message.',
   },
   {
-    num: '10',
+    num: 'X',
     name: 'WHEEL OF FORTUNE',
+    omen: 'clockwork sigil',
+    icon: 'orbit',
     upright: 'Sudden plot twist in your favor. Take the W without overthinking it.',
     reversed: 'Same loop, different day. Break one small habit today.',
   },
   {
-    num: '12',
-    name: 'THE HANGED MAN',
+    num: 'XII',
+    name: 'HANGED MAN',
+    omen: 'stopped glass',
+    icon: 'hourglass',
     upright: 'Stuck in loading screen mode, but it is actually teaching you patience.',
     reversed: 'Forcing a result that clearly is not ready yet.',
   },
   {
-    num: '13',
+    num: 'XIII',
     name: 'DEATH',
+    omen: 'pale scythe',
+    icon: 'skull',
     upright: 'End of an era. Drop the dead weight and move on cleanly.',
     reversed: 'Still clinging to something that expired three weeks ago.',
   },
   {
-    num: '15',
+    num: 'XV',
     name: 'THE DEVIL',
+    omen: 'gilded lock',
+    icon: 'key',
     upright: 'Unhinged obsession arc incoming. At least it will not be boring.',
     reversed: 'Breaking a bad loop. Small victory, still counts.',
   },
   {
-    num: '16',
+    num: 'XVI',
     name: 'THE TOWER',
+    omen: 'struck spire',
+    icon: 'zap',
     upright: 'Chaos clears the board. Something shaky finally snaps so you can rebuild.',
     reversed: 'You barely dodged a disaster. Do not tempt fate twice.',
   },
   {
-    num: '17',
+    num: 'XVII',
     name: 'THE STAR',
+    omen: 'cold light',
+    icon: 'star',
     upright: 'Rare calm energy. The next few days are actually looking decent.',
     reversed: 'Doomscrolling is stealing your momentum. Close the tab.',
   },
   {
-    num: '18',
+    num: 'XVIII',
     name: 'THE MOON',
+    omen: 'moth & eclipse',
+    icon: 'moon',
     upright: 'Weird dreams, vague vibes, half-truths. Wait for morning clarity.',
     reversed: 'The fog lifts. You finally see the situation for what it is.',
   },
   {
-    num: '19',
+    num: 'XIX',
     name: 'THE SUN',
+    omen: 'gilded halo',
+    icon: 'sun',
     upright: 'Main character week. Actually enjoy it instead of waiting for a catch.',
     reversed: 'Good news is there, you are just being stubbornly pessimistic.',
   },
   {
-    num: '21',
+    num: 'XXI',
     name: 'THE WORLD',
+    omen: 'brass compass',
+    icon: 'globe',
     upright: 'Chapter closed cleanly. Take the lap and pick the next side quest.',
     reversed: '95% done. Stop leaving the last 5% on read.',
   },
 ];
 
 const POSITIONS: Array<'PAST' | 'PRESENT' | 'NEXT'> = ['PAST', 'PRESENT', 'NEXT'];
+
+function CardGlyph({ name, className }: { name: Card['icon']; className?: string }) {
+  const cls = className || 'h-10 w-10';
+  switch (name) {
+    case 'compass': return <Compass className={cls} />;
+    case 'wand': return <Wand2 className={cls} />;
+    case 'eye': return <Eye className={cls} />;
+    case 'crown': return <Crown className={cls} />;
+    case 'heart': return <HeartCrack className={cls} />;
+    case 'flame': return <Flame className={cls} />;
+    case 'ghost': return <Ghost className={cls} />;
+    case 'orbit': return <Orbit className={cls} />;
+    case 'hourglass': return <Hourglass className={cls} />;
+    case 'skull': return <Skull className={cls} />;
+    case 'key': return <KeyRound className={cls} />;
+    case 'zap': return <Zap className={cls} />;
+    case 'star': return <Star className={cls} />;
+    case 'moon': return <Moon className={cls} />;
+    case 'sun': return <Sun className={cls} />;
+    case 'globe': return <Globe className={cls} />;
+  }
+}
 
 function drawSpread(): DrawnCard[] {
   const pool = [...DECK];
@@ -148,6 +226,8 @@ export default function TarotReader({
   const [mode, setMode] = useState<'self' | 'member'>('self');
   const [selectedId, setSelectedId] = useState<string>(members[0]?.id || '');
   const [spread, setSpread] = useState<DrawnCard[] | null>(null);
+  const [dealKey, setDealKey] = useState(0);
+  const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [posting, setPosting] = useState(false);
   const [posted, setPosted] = useState(false);
 
@@ -159,7 +239,13 @@ export default function TarotReader({
 
   function handleDraw() {
     setSpread(drawSpread());
+    setFlipped({});
+    setDealKey((k) => k + 1);
     setPosted(false);
+  }
+
+  function toggleCard(position: string) {
+    setFlipped((prev) => ({ ...prev, [position]: !prev[position] }));
   }
 
   async function handlePostToShoutbox() {
@@ -184,6 +270,7 @@ export default function TarotReader({
           onClick={() => {
             setMode('self');
             setSpread(null);
+            setFlipped({});
             setPosted(false);
           }}
           className={`flex items-center justify-center gap-1.5 border-2 border-[#2c2119] px-3 py-2 font-bold uppercase tracking-wider ${
@@ -201,6 +288,7 @@ export default function TarotReader({
           onClick={() => {
             setMode('member');
             setSpread(null);
+            setFlipped({});
             setPosted(false);
           }}
           className={`flex items-center justify-center gap-1.5 border-2 border-[#2c2119] px-3 py-2 font-bold uppercase tracking-wider ${
@@ -225,6 +313,7 @@ export default function TarotReader({
             onChange={(e) => {
               setSelectedId(e.target.value);
               setSpread(null);
+              setFlipped({});
               setPosted(false);
             }}
             className="w-full border-2 border-[#2c2119] bg-[#fffdf8] px-2.5 py-2 font-mono text-xs text-[#2c2119]"
@@ -246,7 +335,7 @@ export default function TarotReader({
           className="retro-btn flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider"
         >
           {spread ? <RotateCcw className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />}
-          <span>{spread ? 'draw again' : `read ${mode === 'self' ? 'my' : targetName + "'s"} cards`}</span>
+          <span>{spread ? 'draw again' : `draw ${mode === 'self' ? 'my' : targetName + "'s"} cards`}</span>
         </button>
 
         {spread && (
@@ -262,46 +351,109 @@ export default function TarotReader({
         )}
       </div>
 
-      {/* Drawn 3-Card Spread */}
+      {/* Drawn 3-Card Victorian Spread */}
       {spread && (
-        <div className="space-y-2 pt-2">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5c1922] font-bold">
-            spread for {targetName} {'//'} 3-card pull
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {spread.map((card) => (
-              <div
-                key={card.position}
-                className="flex flex-col justify-between border-2 border-[#2c2119] bg-[#131a2e] p-3 text-[#f4ead2] shadow-[4px_4px_0_#2c2119]"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between border-b border-dashed border-[#23304f] pb-1.5 font-mono text-[10px] uppercase tracking-widest">
-                    <span className="text-[#4a8fe7] font-bold">{card.position}</span>
-                    <span className="text-[#7b88a8]">#{card.num}</span>
-                  </div>
-                  <div className="py-1 text-center">
-                    <h3
-                      className="text-xl tracking-wide text-[#f4ead2]"
-                      style={{ fontFamily: 'var(--font-gothic)' }}
+        <div className="space-y-2.5 pt-2">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+            <span className="text-[#5c1922] font-bold">
+              spread for {targetName} {'//'} click any card to flip
+            </span>
+          </div>
+
+          <div key={dealKey} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {spread.map((card, i) => {
+              const isFlipped = Boolean(flipped[card.position]);
+              return (
+                <div
+                  key={card.position}
+                  className="tarot-scene tarot-card-deal h-[310px]"
+                  style={{ animationDelay: `${i * 140}ms` }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleCard(card.position)}
+                    aria-label={`Flip ${card.name} card`}
+                    className={`tarot-flip-inner text-left cursor-pointer ${isFlipped ? 'is-flipped' : ''}`}
+                  >
+                    {/* FRONT — VICTORIAN ETCHED PLATE */}
+                    <div
+                      className="tarot-face flex flex-col justify-between border-[3px] border-[#2c2119] bg-[#110e12] p-2.5 text-[#e8dcc2]"
+                      style={{
+                        boxShadow: 'inset 0 0 0 2px #5c1922, 5px 5px 0 #120e0c',
+                      }}
                     >
-                      {card.name}
-                    </h3>
-                    <span
-                      className={`mt-1 inline-block border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest ${
-                        card.isReversed
-                          ? 'border-[#f26ca7] bg-[#f26ca7]/15 text-[#f26ca7]'
-                          : 'border-[#4a8fe7] bg-[#4a8fe7]/15 text-[#4a8fe7]'
-                      }`}
+                      <div className="flex h-full flex-col justify-between border border-dashed border-[#8c7355]/70 p-2.5">
+                        <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#b8a586]">
+                          <span>† {card.position}</span>
+                          <span>{card.num}</span>
+                        </div>
+
+                        <div className="flex flex-col items-center justify-center gap-2 py-2">
+                          <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#8c7355]/60 bg-gradient-to-b from-[#1e151a] to-[#0b090c] shadow-[inset_0_0_18px_rgba(92,25,34,0.65)]">
+                            <CardGlyph
+                              name={card.icon}
+                              className={`h-11 w-11 text-[#e8dcc2] transition-transform ${
+                                card.isReversed ? 'rotate-180 text-[#f26ca7]' : ''
+                              }`}
+                            />
+                          </div>
+                          <h3
+                            className="text-center text-2xl tracking-wide text-[#f4ead2]"
+                            style={{ fontFamily: 'var(--font-gothic)' }}
+                          >
+                            {card.name}
+                          </h3>
+                          <span className="font-mono text-[9px] italic tracking-wider text-[#8c7355]">
+                            {card.omen}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between border-t border-dashed border-[#8c7355]/50 pt-1.5 font-mono text-[9px] uppercase tracking-widest">
+                          <span className={card.isReversed ? 'text-[#f26ca7]' : 'text-[#4a8fe7]'}>
+                            {card.isReversed ? 'reversed' : 'upright'}
+                          </span>
+                          <span className="text-[#b8a586]">click to read →</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* BACK — AGED PARCHMENT MEANING */}
+                    <div
+                      className="tarot-face tarot-face-back flex flex-col justify-between border-[3px] border-[#2c2119] bg-gradient-to-b from-[#efe2c4] to-[#dfd0ae] p-2.5 text-[#2c2119]"
+                      style={{
+                        boxShadow: 'inset 0 0 0 2px #5c1922, 5px 5px 0 #5c1922',
+                      }}
                     >
-                      {card.isReversed ? 'reversed' : 'upright'}
-                    </span>
-                  </div>
+                      <div className="flex h-full flex-col justify-between border border-[#5c1922]/60 p-3">
+                        <div className="flex items-center justify-between border-b border-dashed border-[#5c1922]/50 pb-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#5c1922]">
+                          <span>{card.position}</span>
+                          <span>{card.isReversed ? 'REVERSED' : 'UPRIGHT'}</span>
+                        </div>
+
+                        <div className="space-y-2 py-2">
+                          <h3
+                            className="text-center text-xl tracking-wide text-[#2c2119]"
+                            style={{ fontFamily: 'var(--font-gothic)' }}
+                          >
+                            {card.name}
+                          </h3>
+                          <p
+                            className="text-center text-xs leading-relaxed text-[#3b2e23]"
+                            style={{ fontFamily: 'var(--font-serif)' }}
+                          >
+                            {card.isReversed ? card.reversed : card.upright}
+                          </p>
+                        </div>
+
+                        <div className="border-t border-dashed border-[#5c1922]/40 pt-1.5 text-center font-mono text-[9px] uppercase tracking-widest text-[#5c1922]">
+                          ← flip back
+                        </div>
+                      </div>
+                    </div>
+                  </button>
                 </div>
-                <p className="mt-2 border-t border-[#23304f] pt-2 text-[11px] leading-snug text-[#d6dce8]">
-                  {card.isReversed ? card.reversed : card.upright}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
