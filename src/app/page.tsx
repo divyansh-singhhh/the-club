@@ -159,11 +159,6 @@ export default async function HomePage() {
                   </span>
                   <span className="text-[10px] text-[#5c1922]">05</span>
                 </Link>
-                  <span className="flex items-center gap-2">
-                    <ClubIcon name="guestbook" /> guestbook
-                  </span>
-                  <span className="text-[10px] text-[#5c1922]">06</span>
-                </Link>
                 <Link href="/settings" className="rail-link-max flex items-center justify-between px-3 py-2 text-[#2c2119]">
                   <span className="flex items-center gap-2">
                     <ClubIcon name="settings" /> settings
