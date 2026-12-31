@@ -50,6 +50,7 @@ const DECK: Card[] = [
   {
     num: '0',
     name: 'THE FOOL',
+    slug: 'fool',
     omen: 'cliffside & blindfold',
     icon: 'compass',
     upright: 'Zero plan, maximum confidence. Honestly it might actually work out.',
@@ -58,6 +59,7 @@ const DECK: Card[] = [
   {
     num: 'I',
     name: 'THE MAGICIAN',
+    slug: 'magician',
     omen: 'iron key & wax seal',
     icon: 'wand',
     upright: 'You have the tools. Stop stalling and ship the thing already.',
@@ -66,6 +68,7 @@ const DECK: Card[] = [
   {
     num: 'II',
     name: 'HIGH PRIESTESS',
+    slug: 'high-priestess',
     omen: 'veiled mirror',
     icon: 'eye',
     upright: 'Trust the gut feeling. Something is definitely going on behind the curtain.',
@@ -74,6 +77,7 @@ const DECK: Card[] = [
   {
     num: 'IV',
     name: 'THE EMPEROR',
+    slug: 'emperor',
     omen: 'stone throne',
     icon: 'crown',
     upright: 'Locked in. Discipline actually pays off this week.',
@@ -82,6 +86,7 @@ const DECK: Card[] = [
   {
     num: 'VI',
     name: 'THE LOVERS',
+    slug: 'lovers',
     omen: 'twin daggers',
     icon: 'heart',
     upright: 'Big choice coming up. Pick the option that will not annoy you tomorrow.',
@@ -90,6 +95,7 @@ const DECK: Card[] = [
   {
     num: 'VIII',
     name: 'STRENGTH',
+    slug: 'strength',
     omen: 'tamed embers',
     icon: 'flame',
     upright: 'Quiet menace energy. You are handling chaos better than you think.',
@@ -98,6 +104,7 @@ const DECK: Card[] = [
   {
     num: 'IX',
     name: 'THE HERMIT',
+    slug: 'hermit',
     omen: 'dim lantern',
     icon: 'ghost',
     upright: 'Ghost mode activated. Solitude is fixing your brain right now.',
@@ -106,6 +113,7 @@ const DECK: Card[] = [
   {
     num: 'X',
     name: 'WHEEL OF FORTUNE',
+    slug: 'wheel-of-fortune',
     omen: 'clockwork sigil',
     icon: 'orbit',
     upright: 'Sudden plot twist in your favor. Take the W without overthinking it.',
@@ -114,6 +122,7 @@ const DECK: Card[] = [
   {
     num: 'XII',
     name: 'HANGED MAN',
+    slug: 'hanged-man',
     omen: 'stopped glass',
     icon: 'hourglass',
     upright: 'Stuck in loading screen mode, but it is actually teaching you patience.',
@@ -122,6 +131,7 @@ const DECK: Card[] = [
   {
     num: 'XIII',
     name: 'DEATH',
+    slug: 'death',
     omen: 'pale scythe',
     icon: 'skull',
     upright: 'End of an era. Drop the dead weight and move on cleanly.',
@@ -130,6 +140,7 @@ const DECK: Card[] = [
   {
     num: 'XV',
     name: 'THE DEVIL',
+    slug: 'devil',
     omen: 'gilded lock',
     icon: 'key',
     upright: 'Unhinged obsession arc incoming. At least it will not be boring.',
@@ -138,6 +149,7 @@ const DECK: Card[] = [
   {
     num: 'XVI',
     name: 'THE TOWER',
+    slug: 'tower',
     omen: 'struck spire',
     icon: 'zap',
     upright: 'Chaos clears the board. Something shaky finally snaps so you can rebuild.',
@@ -146,6 +158,7 @@ const DECK: Card[] = [
   {
     num: 'XVII',
     name: 'THE STAR',
+    slug: 'star',
     omen: 'cold light',
     icon: 'star',
     upright: 'Rare calm energy. The next few days are actually looking decent.',
@@ -154,6 +167,7 @@ const DECK: Card[] = [
   {
     num: 'XVIII',
     name: 'THE MOON',
+    slug: 'moon',
     omen: 'moth & eclipse',
     icon: 'moon',
     upright: 'Weird dreams, vague vibes, half-truths. Wait for morning clarity.',
@@ -162,6 +176,7 @@ const DECK: Card[] = [
   {
     num: 'XIX',
     name: 'THE SUN',
+    slug: 'sun',
     omen: 'gilded halo',
     icon: 'sun',
     upright: 'Main character week. Actually enjoy it instead of waiting for a catch.',
@@ -170,6 +185,7 @@ const DECK: Card[] = [
   {
     num: 'XXI',
     name: 'THE WORLD',
+    slug: 'world',
     omen: 'brass compass',
     icon: 'globe',
     upright: 'Chapter closed cleanly. Take the lap and pick the next side quest.',
@@ -389,13 +405,25 @@ export default function TarotReader({
                         </div>
 
                         <div className="flex flex-col items-center justify-center gap-2 py-2">
-                          <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#8c7355]/60 bg-gradient-to-b from-[#1e151a] to-[#0b090c] shadow-[inset_0_0_18px_rgba(92,25,34,0.65)]">
-                            <CardGlyph
-                              name={card.icon}
-                              className={`h-11 w-11 text-[#e8dcc2] transition-transform ${
-                                card.isReversed ? 'rotate-180 text-[#f26ca7]' : ''
+                          <div className="relative h-36 w-full overflow-hidden border border-[#8c7355]/70 bg-[#0b090c]">
+                            <img
+                              src={`/tarot/${card.slug}.webp`}
+                              alt={card.name}
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                              }}
+                              className={`h-full w-full object-cover contrast-125 sepia-[0.25] ${
+                                card.isReversed ? 'rotate-180' : ''
                               }`}
                             />
+                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                              <CardGlyph
+                                name={card.icon}
+                                className={`h-10 w-10 text-[#e8dcc2]/35 ${
+                                  card.isReversed ? 'rotate-180' : ''
+                                }`}
+                              />
+                            </div>
                           </div>
                           <h3
                             className="text-center text-2xl tracking-wide text-[#f4ead2]"
