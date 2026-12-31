@@ -43,7 +43,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen py-0 lg:py-6 px-0 lg:px-6">
-      <div className="max-w-[1280px] mx-auto retro-window lace-edge">
+      <div className="max-w-[1280px] mx-auto card-lace tape-corners lace-edge">
         <header className="border-b border-[#26201a] bg-[#d6cec0] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-gothic text-3xl sm:text-4xl leading-none">the-club</h1>
@@ -60,8 +60,8 @@ export default async function HomePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[210px_1fr_300px] gap-4 p-3 sm:p-5 pb-24 lg:pb-5">
           <aside className="space-y-3">
-            <div className="retro-window">
-              <div className="retro-titlebar">directory</div>
+            <div className="card-lace tape-corners">
+              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">directory</div>
               <nav className="p-2.5 flex flex-wrap lg:flex-col gap-1.5 text-xs">
                 <Link href="/" className="retro-btn text-left font-bold bg-[#e6dfd1] border-[#7a1212] px-2.5 py-1.5">
                   🏠 home
@@ -80,13 +80,13 @@ export default async function HomePage() {
               </nav>
             </div>
             <form action={signOutAction}>
-              <button type="submit" className="retro-btn w-full text-xs py-1.5">log out</button>
+              <button type="submit" className="btn-vintage rounded px-3.5 py-1.5 text-xs font-bold retro-btn w-full text-xs py-1.5">log out</button>
             </form>
           </aside>
 
           <main className="space-y-4 min-w-0">
-            <section className="retro-window">
-              <div className="retro-titlebar">share something with the club</div>
+            <section className="card-lace tape-corners">
+              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">share something with the club</div>
               <form action={createPost} className="p-4 space-y-2.5 text-xs">
                 <textarea
                   name="content"
@@ -94,19 +94,19 @@ export default async function HomePage() {
                   required
                   maxLength={1000}
                   placeholder="What's on your mind? Drop an update, thought, or poem..."
-                  className="w-full border border-[#26201a] bg-[#fbf8f1] p-2.5 text-sm leading-relaxed"
+                  className="bg-[#fffdf7] text-[#2c2119] border border-[#8c7355] rounded focus:border-[#5c1922] focus:outline-none w-full border border-[#26201a] bg-[#fbf8f1] p-2.5 text-sm leading-relaxed"
                 />
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] text-[#5e5548]">visible to approved members only</span>
-                  <button type="submit" className="retro-btn font-bold px-4 py-1.5 text-xs">
+                  <button type="submit" className="btn-vintage rounded px-3.5 py-1.5 text-xs font-bold retro-btn font-bold px-4 py-1.5 text-xs">
                     post update
                   </button>
                 </div>
               </form>
             </section>
 
-            <section className="retro-window">
-              <div className="retro-titlebar">activity feed</div>
+            <section className="card-lace tape-corners">
+              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">activity feed</div>
               <div className="p-4 space-y-3 text-sm">
                 {!posts?.length ? (
                   <div className="text-center py-6 text-xs text-[#5e5548] space-y-1">
@@ -137,9 +137,9 @@ export default async function HomePage() {
           <aside className="space-y-4">
             <LiveShoutbox initialShouts={(shouts ?? []) as never} />
 
-            <section className="retro-window">
-              <div className="retro-titlebar">update log</div>
-              <div className="graph-paper p-3.5 text-xs space-y-1.5 min-h-28">
+            <section className="card-lace tape-corners">
+              <div className="header-crimson px-3 py-1.5 text-sm font-bold tracking-wide">update log</div>
+              <div className="card-graph p-3.5 text-xs space-y-1.5 min-h-28">
                 {!updates?.length ? (
                   <p className="text-[#5e5548]">01. Vault initialized.</p>
                 ) : (
